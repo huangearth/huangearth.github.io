@@ -1,0 +1,3782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>列国烽火 · 六国争雄</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23a8342c'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f4e6c8' font-family='serif'%3E烽%3C/text%3E%3C/svg%3E">
+<style>
+/* ============ 基础 ============ */
+:root{
+  --bg:#070a0f;
+  --panel:#141a24;
+  --panel2:#0f141c;
+  --line:rgba(203,168,104,.18);
+  --line-strong:rgba(203,168,104,.42);
+  --gold:#cba864;
+  --gold-bright:#eed39a;
+  --gold-deep:#8d6c34;
+  --ink:#ece6d8;
+  --ink-dim:#a9a395;
+  --muted:#7c8494;
+  --red:#d45448;
+  --green:#58b98c;
+  --blue:#6d9bea;
+  --shadow:0 18px 50px rgba(0,0,0,.55);
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",Georgia,serif;
+  --sans:"Microsoft YaHei UI","PingFang SC","Segoe UI",system-ui,sans-serif;
+  --num:"Bahnschrift","DIN Alternate","Segoe UI",var(--sans);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--sans);
+  background:
+    radial-gradient(1100px 780px at 12% -10%, #1c2838 0%, rgba(28,40,56,0) 62%),
+    radial-gradient(900px 700px at 108% 112%, #2a2018 0%, rgba(42,32,24,0) 58%),
+    radial-gradient(700px 500px at 62% 42%, #101823 0%, rgba(16,24,35,0) 70%),
+    var(--bg);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:repeating-linear-gradient(115deg, rgba(255,255,255,.016) 0 1px, transparent 1px 7px);
+}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:disabled{cursor:not-allowed}
+.hidden{display:none !important}
+::selection{background:rgba(203,168,104,.35)}
+
+/* 滚动条 */
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:rgba(203,168,104,.22);border-radius:8px}
+*::-webkit-scrollbar-thumb:hover{background:rgba(203,168,104,.38)}
+
+/* ============ 顶栏 ============ */
+#topbar{
+  position:relative;z-index:5;height:70px;display:flex;align-items:center;gap:22px;
+  padding:0 24px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(17,23,32,.96), rgba(10,14,20,.9));
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+#topbar::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg, transparent, rgba(203,168,104,.55) 22%, rgba(203,168,104,.12) 70%, transparent);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:230px}
+.seal{
+  width:38px;height:38px;border-radius:6px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#b23b31,#7e201a);
+  color:#f7e9c9;font-family:var(--serif);font-size:23px;font-weight:700;
+  box-shadow:inset 0 0 0 1px rgba(255,225,170,.35), 0 6px 16px rgba(140,30,20,.4);
+  transform:rotate(-2deg);
+}
+.brand-title{font-family:var(--serif);font-size:20px;letter-spacing:5px;line-height:1.1;color:#f2e9d5}
+.brand-sub{font-size:10px;letter-spacing:2.4px;color:var(--muted);margin-top:3px}
+.turnbox{display:flex;flex-direction:column;gap:2px;padding-left:20px;border-left:1px solid rgba(255,255,255,.08)}
+.turn-k{font-family:var(--num);font-size:15px;letter-spacing:1px;color:#e8dfcc}
+.turn-season{font-size:11px;color:var(--gold);letter-spacing:3px}
+.resources{display:flex;gap:9px;margin-left:auto}
+.res{
+  display:flex;align-items:center;gap:9px;padding:7px 12px 7px 8px;border-radius:10px;
+  background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.06);min-width:112px;
+}
+.res-ico{
+  width:27px;height:27px;border-radius:7px;display:grid;place-items:center;flex:none;
+  font-family:var(--serif);font-size:14px;font-weight:700;
+}
+.res-ico.gold{color:#f0cf8b;background:rgba(203,168,104,.14);box-shadow:inset 0 0 0 1px rgba(203,168,104,.25)}
+.res-ico.food{color:#96d3a2;background:rgba(88,185,140,.12);box-shadow:inset 0 0 0 1px rgba(88,185,140,.22)}
+.res-ico.army{color:#e59b8f;background:rgba(212,84,72,.12);box-shadow:inset 0 0 0 1px rgba(212,84,72,.22)}
+.res-body{display:flex;flex-direction:column;line-height:1.15}
+.res-val{font-family:var(--num);font-size:16px;letter-spacing:.4px;font-variant-numeric:tabular-nums}
+.res-sub{font-size:10px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.res-sub.up{color:#78c69c}
+.res-sub.down{color:#d78276}
+.res-val.flash-up{animation:flashUp .7s ease}
+.res-val.flash-down{animation:flashDown .7s ease}
+@keyframes flashUp{0%{color:#8fe3ad;text-shadow:0 0 12px rgba(110,220,150,.6)}100%{color:var(--ink)}}
+@keyframes flashDown{0%{color:#ff9182;text-shadow:0 0 12px rgba(255,110,90,.55)}100%{color:var(--ink)}}
+.top-actions{display:flex;gap:6px;margin-left:4px}
+.icon-btn{
+  padding:8px 10px;border-radius:8px;font-size:12px;color:var(--ink-dim);letter-spacing:1px;
+  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);transition:.18s;position:relative;
+}
+.icon-btn:hover{color:var(--gold-bright);border-color:var(--line-strong);background:rgba(203,168,104,.08)}
+.badge{
+  position:absolute;top:-4px;right:-4px;min-width:15px;height:15px;border-radius:8px;
+  background:var(--red);color:#fff;font-size:9px;display:grid;place-items:center;padding:0 3px;font-family:var(--num)
+}
+
+/* ============ 主布局 ============ */
+#game{
+  position:relative;z-index:2;height:calc(100vh - 70px);
+  display:grid;grid-template-columns:minmax(0,1fr) 396px;gap:16px;padding:16px 20px 18px;
+}
+.map-panel{
+  position:relative;min-width:0;min-height:0;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(90% 70% at 50% 42%, rgba(43,57,74,.5), rgba(9,13,19,.2) 70%),
+    linear-gradient(180deg,#0d131c,#0a0e14);
+  box-shadow:var(--shadow), inset 0 0 80px rgba(0,0,0,.55);
+}
+.map-panel::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.05) .6px, transparent .7px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 100%);
+}
+.map-title{position:absolute;top:17px;left:22px;z-index:3;pointer-events:none}
+.map-title h2{
+  margin:0;font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:7px;color:#efe4cd;
+  text-shadow:0 2px 16px rgba(0,0,0,.7);
+}
+.map-title h2::before{content:"";display:inline-block;width:4px;height:17px;margin-right:11px;vertical-align:-2px;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));border-radius:1px}
+.map-title span{display:block;margin:6px 0 0 15px;font-size:11px;letter-spacing:2px;color:var(--muted)}
+#mapHost{position:absolute;inset:46px 14px 50px;display:flex;align-items:center;justify-content:center}
+#mapHost svg{width:100%;height:100%;display:block;overflow:visible}
+.map-hint{
+  position:absolute;left:50%;top:19px;transform:translateX(-50%);z-index:3;
+  max-width:78%;padding:6px 16px;border-radius:20px;text-align:center;
+  font-size:11.5px;letter-spacing:1.4px;color:#cfc6b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:rgba(9,13,19,.72);border:1px solid rgba(255,255,255,.07);
+  backdrop-filter:blur(6px);transition:.25s;
+}
+.map-hint.targeting{color:#ffd9a1;border-color:rgba(203,168,104,.5);background:rgba(48,34,16,.72)}
+.map-hint .esc{color:var(--muted);margin-left:8px;font-size:10px}
+.map-legend{position:absolute;left:20px;bottom:14px;z-index:3;display:flex;flex-wrap:wrap;gap:4px 14px;max-width:calc(100% - 40px)}
+.lg{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#9aa1ad;letter-spacing:.5px}
+.lg i{width:7px;height:7px;border-radius:2px;background:var(--c);box-shadow:0 0 7px color-mix(in srgb,var(--c) 60%,transparent)}
+.lg b{font-family:var(--num);font-weight:500;color:#c8c1b2}
+.lg.me{color:#e8d9b8}
+.lg.human{color:#d8cdb6}
+.pbadge{font-family:var(--num);font-size:7.5px;line-height:1;padding:2px 3px;border-radius:3px;background:rgba(203,168,104,.16);color:#e3c98f;letter-spacing:0}
+.lg.me .pbadge{background:var(--gold);color:#241b0c}
+.map-compass{
+  position:absolute;top:20px;right:22px;z-index:2;width:52px;height:52px;border-radius:50%;
+  border:1px solid rgba(203,168,104,.2);display:grid;place-items:center;pointer-events:none;
+  font-family:var(--serif);font-size:11px;color:rgba(203,168,104,.6);
+}
+.map-compass::before,.map-compass::after{content:"";position:absolute;background:rgba(203,168,104,.14)}
+.map-compass::before{width:1px;height:70px}
+.map-compass::after{width:70px;height:1px}
+
+/* 地图六边形 */
+.hex{cursor:pointer}
+.hex.water{cursor:default;pointer-events:none}
+.hex polygon.face{
+  transition:fill-opacity .18s, filter .18s, stroke .18s;
+}
+.hex:hover polygon.face{fill-opacity:.34;filter:brightness(1.18)}
+.hex.selected polygon.face{fill-opacity:.52 !important;stroke:#ffe7b0 !important;stroke-width:3;filter:drop-shadow(0 0 10px rgba(238,211,154,.75))}
+.hex.selected .tname{fill:#fff6df}
+.hex.dim{opacity:.28;pointer-events:none}
+.hex.target-atk polygon.face{stroke:#ff8d7f !important;stroke-width:2;stroke-dasharray:5 4;animation:targetPulse 1.3s infinite}
+.hex.target-move polygon.face{stroke:#7fe0b0 !important;stroke-width:2;stroke-dasharray:5 4;animation:targetPulse 1.3s infinite}
+@keyframes targetPulse{0%,100%{filter:drop-shadow(0 0 2px rgba(255,130,110,.3))}50%{filter:drop-shadow(0 0 9px rgba(255,130,110,.7))}}
+.hex .tname{font-family:var(--serif);font-size:14.5px;font-weight:600;letter-spacing:1.5px;fill:#f1eadc;pointer-events:none;text-shadow:0 1px 4px #000}
+.hex .tname.cap{font-size:13px;letter-spacing:.8px;fill:#ffe9b8}
+.hex .ttroop{font-family:var(--num);font-size:10.5px;letter-spacing:.5px;fill:#c4bca9;opacity:.86;pointer-events:none}
+.hex .tstar{fill:#f2d18c;font-size:12px;pointer-events:none;filter:drop-shadow(0 0 4px rgba(240,200,120,.6))}
+.hex .tfort{font-family:var(--num);font-size:9px;fill:#d3a978;opacity:.85;pointer-events:none}
+.hex .motif{opacity:.55;pointer-events:none}
+.hex.royal polygon.face{fill-opacity:.16;stroke:#d9b978;stroke-width:1.6}
+
+/* ============ 侧栏 ============ */
+.sidebar{min-height:0;display:flex;flex-direction:column;gap:12px}
+.card{
+  border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg, rgba(22,29,41,.96), rgba(14,19,27,.96));
+  box-shadow:0 10px 30px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.03);
+  overflow:hidden;
+}
+.log-card{flex:1;min-height:120px;display:flex;flex-direction:column}
+
+/* 国号卡 */
+#nationCard{padding:13px 15px 12px;position:relative;flex:none}
+#nationCard::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--c,#888),transparent 85%);opacity:.85;
+}
+.nc-top{display:flex;align-items:center;gap:9px}
+.flag{width:10px;height:10px;border-radius:3px;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent);flex:none}
+.nc-name{font-family:var(--serif);font-size:19px;letter-spacing:3px;color:#f2e8d5}
+.nc-trait{font-size:10px;letter-spacing:1px;color:var(--gold);border:1px solid rgba(203,168,104,.28);padding:2px 6px;border-radius:4px;margin-left:2px}
+.nc-turn{margin-left:auto;font-size:10.5px;color:var(--muted);letter-spacing:1px}
+.nc-mid{display:flex;align-items:center;gap:14px;margin-top:11px}
+.ap-block{display:flex;flex-direction:column;gap:5px}
+.ap-label{font-size:10px;color:var(--muted);letter-spacing:1px}
+.pips{display:flex;gap:5px}
+.pip{width:12px;height:12px;transform:rotate(45deg);border:1px solid rgba(203,168,104,.45);border-radius:2px;background:rgba(203,168,104,.06)}
+.pip.on{background:linear-gradient(135deg,#f0d392,#b6883c);border-color:#f0d392;box-shadow:0 0 8px rgba(238,211,154,.35)}
+.goal{display:flex;align-items:baseline;gap:4px;font-size:11px;color:var(--muted);letter-spacing:1px}
+.goal b{font-family:var(--num);font-size:17px;color:#e8d9b8;font-weight:600}
+.goal .slash{color:#5c6373}
+.end-turn{
+  margin-left:auto;padding:9px 16px;border-radius:9px;font-size:13px;letter-spacing:2px;font-weight:700;
+  color:#241b0c;background:linear-gradient(180deg,#e9cb8b,#bd9047);
+  box-shadow:0 4px 14px rgba(170,120,50,.28), inset 0 1px 0 rgba(255,255,255,.45);
+  transition:.18s;
+}
+.end-turn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.end-turn:disabled{filter:grayscale(.7);opacity:.45;transform:none;box-shadow:none}
+.nc-bot{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.055);display:flex;flex-wrap:wrap;gap:5px 14px;font-size:10.5px;color:var(--muted);letter-spacing:.8px}
+.nc-bot b{color:#cfc5ae;font-family:var(--num);font-weight:500}
+
+/* 城池卡 */
+#provinceCard{padding:13px 15px;flex:none}
+.pc-head{display:flex;align-items:flex-start;gap:8px}
+.pc-head h3{margin:0;font-family:var(--serif);font-size:19px;letter-spacing:2px;color:#f1e7d2;font-weight:600}
+.pc-sub{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:10.5px;color:var(--muted);letter-spacing:.7px}
+.owner-dot{width:7px;height:7px;border-radius:2px;background:var(--c,#888)}
+.pc-tag{font-size:9.5px;padding:1px 5px;border-radius:3px;border:1px solid rgba(255,255,255,.12);color:#bdb5a5}
+.pc-tag.cap{color:#f0d18f;border-color:rgba(203,168,104,.4);background:rgba(203,168,104,.08)}
+.pc-def{margin-left:auto;text-align:right}
+.pc-def span{display:block;font-size:9.5px;color:var(--muted);letter-spacing:1px}
+.pc-def b{font-family:var(--num);font-size:16px;color:#e2c793;font-weight:600}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
+.stat{padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.045)}
+.stat span{display:block;font-size:9.5px;color:var(--muted);letter-spacing:1px}
+.stat b{display:block;margin-top:2px;font-family:var(--num);font-size:15px;font-weight:500;color:#e6ddcb;font-variant-numeric:tabular-nums}
+.stat b small{font-family:var(--sans);font-size:9px;color:var(--muted);margin-left:2px}
+.dev-row{display:flex;gap:14px;margin-top:9px;font-size:10.5px;color:var(--muted);flex-wrap:wrap}
+.dev-row span{display:flex;align-items:center;gap:5px}
+.dev-dots{display:inline-flex;gap:3px}
+.dev-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12)}
+.dev-dots i.on{background:var(--gold);border-color:var(--gold-bright);box-shadow:0 0 5px rgba(238,211,154,.4)}
+.yield-row{margin-top:8px;display:flex;gap:11px;font-size:10.5px;color:#a9a08d}
+.yield-row b{font-family:var(--num);color:#d9c9a5;font-weight:500}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
+.act{
+  position:relative;padding:8px 4px 7px;border-radius:9px;text-align:center;
+  border:1px solid rgba(203,168,104,.2);background:linear-gradient(180deg,rgba(203,168,104,.09),rgba(255,255,255,.015));
+  transition:.16s;
+}
+.act:hover:not(:disabled){border-color:rgba(203,168,104,.55);background:linear-gradient(180deg,rgba(203,168,104,.17),rgba(255,255,255,.02));transform:translateY(-1px)}
+.act:disabled{opacity:.32;filter:grayscale(.4)}
+.act .ico{display:block;font-family:var(--serif);font-size:15px;color:#e8d1a0;line-height:1.15}
+.act .lbl{display:block;font-size:11px;letter-spacing:1px;margin-top:1px;color:#d7cdb8}
+.act .cost{display:block;font-size:8.5px;color:var(--muted);margin-top:2px;letter-spacing:.3px}
+.act.primary-act{border-color:rgba(212,84,72,.35);background:linear-gradient(180deg,rgba(212,84,72,.14),rgba(255,255,255,.015))}
+.act.primary-act .ico{color:#eda99d}
+.empty-province{padding:18px 6px 12px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.9;letter-spacing:1px}
+.targeting-box{padding:12px 4px 4px;text-align:center}
+.targeting-box p{margin:4px 0 10px;font-size:11.5px;color:#e6cb95;letter-spacing:1px}
+.pc-actions-note{margin-top:8px;font-size:10px;color:var(--muted);text-align:center;letter-spacing:.6px}
+
+/* 战报 */
+.log-head{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 14px 8px;
+  border-bottom:1px solid rgba(255,255,255,.055);flex:none;
+}
+.log-head span:first-child{font-family:var(--serif);font-size:12.5px;letter-spacing:4px;color:#cdbd99}
+.log-head span:last-child{font-size:9.5px;color:var(--muted);letter-spacing:1px}
+.log{padding:6px 12px 12px;overflow-y:auto;flex:1;min-height:0;scroll-behavior:smooth}
+.log-item{display:flex;gap:6px;padding:4px 0;font-size:11px;line-height:1.55;color:#b4ad9e;letter-spacing:.2px;border-bottom:1px dashed rgba(255,255,255,.035)}
+.log-item:last-child{border-bottom:0}
+.log-t{flex:none;font-family:var(--num);font-size:9px;color:#5f6776;padding-top:1px;min-width:20px}
+.log-dot{flex:none;width:5px;height:5px;border-radius:50%;margin-top:6px;background:var(--c,#7c8494);opacity:.9}
+.log-item.war{color:#e0a79b}
+.log-item.eco{color:#a9cbb2}
+.log-item.dip{color:#9fb9e4}
+.log-item.event{color:#d5b0e4}
+.log-item.turn{color:#e4cf9e;font-family:var(--serif);letter-spacing:2px;padding:9px 0 5px;border-bottom:1px solid rgba(203,168,104,.16)}
+.log-item.sys{color:#8d94a3}
+.log-item.ai{color:#a9a293}
+.log-item b{color:#e9dfc9;font-weight:600}
+
+/* ============ 弹窗 ============ */
+#modalRoot{position:fixed;inset:0;z-index:60;display:none}
+#modalRoot.open{display:block}
+.modal-mask{
+  position:absolute;inset:0;display:grid;place-items:center;padding:22px;
+  background:rgba(3,5,9,.74);backdrop-filter:blur(5px);animation:fadeIn .18s ease;
+}
+.modal{
+  width:min(580px,95vw);max-height:90vh;display:flex;flex-direction:column;
+  border-radius:16px;border:1px solid rgba(203,168,104,.32);
+  background:linear-gradient(180deg,#18202c,#0d121a);
+  box-shadow:0 30px 90px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.05);
+  animation:modalIn .22s cubic-bezier(.2,.9,.3,1.15);position:relative;overflow:hidden;
+}
+.modal::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7;
+}
+.modal.wide{width:min(640px,95vw)}
+.modal-head{padding:20px 24px 12px;flex:none}
+.modal-head h3{margin:0;font-family:var(--serif);font-size:23px;letter-spacing:3px;color:#f2e7cf;font-weight:600}
+.modal-head p{margin:5px 0 0;font-size:11px;letter-spacing:1.4px;color:var(--muted)}
+.modal-body{padding:6px 24px 18px;overflow-y:auto;flex:1;min-height:0}
+.modal-foot{padding:14px 24px 20px;display:flex;justify-content:flex-end;gap:9px;flex:none;border-top:1px solid rgba(255,255,255,.055);background:rgba(0,0,0,.12)}
+.btn{
+  padding:9px 17px;border-radius:8px;font-size:12.5px;letter-spacing:1.2px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);color:#d8d0bf;transition:.16s;
+}
+.btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+.btn.primary{
+  color:#261c0b;border-color:#e8cb8d;background:linear-gradient(180deg,#efd397,#c1964c);font-weight:700;
+  box-shadow:0 4px 16px rgba(170,120,50,.3);
+}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.4;filter:grayscale(.5)}
+.btn.big{padding:13px 30px;font-size:14.5px;letter-spacing:3px}
+.close-x{
+  position:absolute;top:13px;right:15px;width:29px;height:29px;border-radius:7px;color:var(--muted);
+  display:grid;place-items:center;font-size:17px;border:1px solid transparent;
+}
+.close-x:hover{color:var(--ink);border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+
+/* 招募 / 调兵 */
+.slider-wrap{margin-top:6px}
+.slider-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:9px}
+.slider-top label{font-size:12px;color:var(--ink-dim);letter-spacing:1px}
+.slider-top b{font-family:var(--num);font-size:22px;color:#f0d18f;font-weight:600}
+input[type=range]{
+  -webkit-appearance:none;width:100%;height:4px;border-radius:3px;outline:none;
+  background:linear-gradient(90deg,var(--gold) var(--fill,50%),rgba(255,255,255,.1) var(--fill,50%));
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#fff3d3,#c99d55 65%,#8f6a2e);
+  border:1px solid #f4dca8;box-shadow:0 2px 9px rgba(0,0,0,.5);
+}
+.slider-scale{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);margin-top:6px;font-family:var(--num)}
+.cost-line{display:flex;gap:16px;margin-top:14px;padding:10px 12px;border-radius:9px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.05);font-size:11.5px;color:var(--muted);letter-spacing:.5px}
+.cost-line b{font-family:var(--num);color:#e5d4ae;font-weight:500}
+.cost-line .warn{color:#e08d7f}
+.hint-line{margin-top:12px;font-size:10.5px;line-height:1.8;color:var(--muted);letter-spacing:.4px}
+.hint-line b{color:#d7c49c;font-weight:500}
+
+/* 战报弹窗 */
+.battle-sides{display:grid;grid-template-columns:1fr 62px 1fr;align-items:center;gap:4px;margin:6px 0 4px}
+.bside{text-align:center;padding:14px 6px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.055)}
+.bside .flag{width:22px;height:22px;margin:0 auto 6px;border-radius:5px;transform:rotate(45deg)}
+.bside .bname{font-family:var(--serif);font-size:15px;letter-spacing:1.5px;color:#e9dfcb}
+.bside .btroop{font-family:var(--num);font-size:27px;color:#f0e4cb;margin-top:5px;font-weight:600;line-height:1}
+.bside .bsmall{font-size:9.5px;color:var(--muted);margin-top:4px;letter-spacing:1px}
+.vs{text-align:center;font-family:var(--num);font-size:14px;color:var(--gold);opacity:.75;letter-spacing:1px;font-weight:600}
+.result-banner{
+  margin:11px 0 9px;padding:9px 14px;border-radius:9px;text-align:center;
+  font-family:var(--serif);font-size:18px;letter-spacing:5px;
+}
+.result-banner.win{color:#a9ebc4;background:rgba(88,185,140,.09);border:1px solid rgba(88,185,140,.3)}
+.result-banner.lose{color:#f0a08f;background:rgba(212,84,72,.09);border:1px solid rgba(212,84,72,.28)}
+.report-rows{display:grid;gap:0;margin-top:4px}
+.report-row{display:flex;justify-content:space-between;padding:6px 2px;font-size:11px;color:var(--muted);border-bottom:1px dashed rgba(255,255,255,.055);letter-spacing:.4px}
+.report-row b{color:#d9ccb0;font-family:var(--num);font-weight:500}
+.report-row b.good{color:#8fd3a9}
+.report-row b.bad{color:#e59788}
+.report-note{margin-top:10px;font-size:10.5px;color:#b9ad95;line-height:1.7}
+
+/* 事件抉择 */
+.event-card{text-align:center;padding:2px 2px 4px}
+.event-seal{
+  width:46px;height:46px;margin:2px auto 10px;border-radius:7px;display:grid;place-items:center;
+  font-family:var(--serif);font-size:24px;color:#f7e6c4;
+  background:linear-gradient(145deg,#b23b31,#7c1d17);
+  box-shadow:inset 0 0 0 1px rgba(255,225,170,.35), 0 8px 22px rgba(140,30,20,.35);
+}
+.event-text{font-size:12px;line-height:1.95;color:#bdb3a0;letter-spacing:.5px;max-width:470px;margin:0 auto}
+.event-text b{color:#e7cf9e}
+.event-options{display:grid;gap:8px;margin-top:16px;text-align:left}
+.event-option{
+  padding:10px 13px;border-radius:9px;border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.03);transition:.16s;
+}
+.event-option:hover:not(:disabled){border-color:rgba(203,168,104,.5);background:rgba(203,168,104,.08)}
+.event-option b{display:block;font-size:12.5px;letter-spacing:1px;color:#ead9b6;font-weight:500}
+.event-option span{display:block;margin-top:3px;font-size:10px;line-height:1.6;color:#8b8a80;letter-spacing:.3px}
+.event-option:disabled{opacity:.38}
+
+/* 外交 */
+.diplo-list{display:grid;gap:8px}
+.diplo-card{padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.022)}
+.diplo-top{display:flex;align-items:center;gap:8px}
+.diplo-name{font-family:var(--serif);font-size:15px;letter-spacing:2px;color:#e9dfca}
+.diplo-status{margin-left:auto;font-size:9.5px;padding:2px 7px;border-radius:10px;letter-spacing:1px;border:1px solid}
+.diplo-status.ally{color:#8fd3a9;border-color:rgba(88,185,140,.4);background:rgba(88,185,140,.08)}
+.diplo-status.hostile{color:#e59788;border-color:rgba(212,84,72,.35);background:rgba(212,84,72,.07)}
+.diplo-status.neutral{color:#b9b09d;border-color:rgba(255,255,255,.12)}
+.rel{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:9.5px;color:var(--muted)}
+.rel-bar{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.rel-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#c96a5e,#d9b56a,#6fc49a);transition:width .3s}
+.diplo-meta{display:flex;gap:11px;margin-top:7px;font-size:9.5px;color:var(--muted);letter-spacing:.5px}
+.diplo-meta b{color:#cfc2a6;font-family:var(--num);font-weight:500}
+.diplo-actions{display:flex;gap:6px;margin-top:9px}
+.mini-btn{
+  flex:1;padding:6px 8px;border-radius:7px;font-size:10.5px;letter-spacing:.8px;
+  border:1px solid rgba(203,168,104,.22);background:rgba(203,168,104,.06);color:#d9c8a4;transition:.15s;
+}
+.mini-btn:hover:not(:disabled){background:rgba(203,168,104,.14);border-color:rgba(203,168,104,.5)}
+.mini-btn:disabled{opacity:.3}
+.diplo-note{margin-top:13px;font-size:10px;line-height:1.8;color:var(--muted)}
+
+/* 招贤馆 */
+.gen-current{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.gen-label{font-size:9.5px;letter-spacing:1px;color:var(--muted);margin-right:2px}
+.gen-chip{padding:5px 8px;border-radius:7px;background:rgba(203,168,104,.08);border:1px solid rgba(203,168,104,.22);font-size:10px;color:#aFA58F}
+.gen-chip b{font-family:var(--serif);font-size:12.5px;letter-spacing:1px;color:#e9d6aa;margin-right:3px}
+.gen-list{display:grid;gap:8px}
+.gen-card{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.065);background:rgba(255,255,255,.022)}
+.gen-icon{
+  width:38px;height:38px;flex:none;border-radius:9px;display:grid;place-items:center;
+  font-family:var(--serif);font-size:20px;color:#f0dfba;
+  background:linear-gradient(160deg,rgba(203,168,104,.2),rgba(203,168,104,.05));
+  border:1px solid rgba(203,168,104,.3);
+}
+.gen-body{flex:1;min-width:0}
+.gen-name{font-family:var(--serif);font-size:15px;letter-spacing:1.5px;color:#e9dfca}
+.gen-sub{font-size:9px;letter-spacing:1px;color:var(--gold);margin-left:6px}
+.gen-desc{font-size:10px;color:#8f8a7d;margin-top:3px;letter-spacing:.3px}
+.gen-card .btn{flex:none;padding:7px 11px;font-size:10.5px;white-space:nowrap}
+.gen-empty{padding:22px 10px;text-align:center;color:var(--muted);font-size:11px;line-height:1.9}
+.gen-note{margin-top:12px;font-size:9.5px;line-height:1.8;color:var(--muted);letter-spacing:.3px}
+
+/* 功业簿 */
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ach-card{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.055);background:rgba(255,255,255,.018);opacity:.55;
+}
+.ach-card.on{
+  opacity:1;border-color:rgba(203,168,104,.3);
+  background:linear-gradient(120deg,rgba(203,168,104,.09),rgba(255,255,255,.015));
+}
+.ach-icon{
+  width:34px;height:34px;flex:none;border-radius:8px;display:grid;place-items:center;
+  font-family:var(--serif);font-size:18px;color:#6e7686;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+}
+.ach-card.on .ach-icon{color:#f0d18f;border-color:rgba(203,168,104,.35);background:rgba(203,168,104,.12)}
+.ach-body{min-width:0}
+.ach-name{font-family:var(--serif);font-size:12.5px;letter-spacing:1px;color:#d9d0bd}
+.ach-card.on .ach-name{color:#f0e3c8}
+.ach-desc{font-size:9px;color:#7d8492;margin-top:2px;line-height:1.4}
+.ach-state{margin-left:auto;font-size:8px;color:#616978;white-space:nowrap}
+.ach-card.on .ach-state{color:#c9a864}
+.menu-ach{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:12px;padding:9px 12px;border-radius:8px;font-size:11px;letter-spacing:1px;
+  color:#bdb098;border:1px solid rgba(203,168,104,.2);background:rgba(203,168,104,.05);
+}
+.menu-ach:hover{background:rgba(203,168,104,.1);border-color:rgba(203,168,104,.4)}
+.menu-ach span{font-family:var(--num);font-size:10px;color:#c9a864}
+
+/* 帮助 */
+.help-block{margin-bottom:15px}
+.help-block h4{margin:0 0 5px;font-family:var(--serif);font-size:14px;letter-spacing:2px;color:#e3cf9f;font-weight:600}
+.help-block p{margin:0;font-size:11.5px;line-height:1.9;color:#a9a293}
+.help-block p b{color:#e2d3b2;font-weight:500}
+.help-kbd{display:inline-block;padding:0 5px;border-radius:3px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);font-size:10px;font-family:var(--num)}
+
+/* ============ 开始界面 ============ */
+#startScreen{
+  position:fixed;inset:0;z-index:40;overflow-y:auto;
+  background:
+    radial-gradient(1000px 700px at 22% 18%, rgba(48,63,84,.55), transparent 65%),
+    radial-gradient(900px 600px at 82% 88%, rgba(78,54,32,.4), transparent 60%),
+    linear-gradient(180deg,#080c12,#06090d);
+}
+#startScreen::before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(rgba(255,255,255,.05) .6px, transparent .8px);
+  background-size:30px 30px;opacity:.5;mask-image:radial-gradient(70% 80% at 50% 40%,#000,transparent);
+}
+.start-inner{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:26px 26px 22px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.start-head{position:relative;text-align:center;padding:0 0 12px}
+.start-head::after{
+  content:"戰";position:absolute;right:-10px;top:-48px;font-family:var(--serif);font-size:270px;line-height:1;
+  color:rgba(203,168,104,.035);pointer-events:none;user-select:none;
+}
+.start-seal{
+  width:48px;height:48px;margin:0 auto 9px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#b23b31,#7c1d17);color:#f7e9c9;font-family:var(--serif);font-size:30px;
+  box-shadow:inset 0 0 0 1px rgba(255,225,170,.35), 0 10px 30px rgba(140,30,20,.45);
+  transform:rotate(-3deg);
+}
+.start-head h1{
+  margin:0;font-family:var(--serif);font-size:clamp(36px,5.6vw,54px);font-weight:700;letter-spacing:.2em;line-height:1.15;
+  background:linear-gradient(178deg,#f7ead0 20%,#d9b675 58%,#9a742f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 24px rgba(203,168,104,.18));
+}
+.start-sub{margin:8px 0 0;font-family:var(--serif);font-size:12.5px;letter-spacing:8px;color:#b7a47d;text-indent:8px}
+.start-desc{max-width:600px;margin:8px auto 0;font-size:11px;line-height:1.8;letter-spacing:1px;color:#8f8a7d}
+.mode-switch{display:flex;justify-content:center;gap:4px;margin:0 auto 10px;padding:4px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);width:fit-content}
+.mode-btn{padding:8px 22px;border-radius:9px;text-align:center;transition:.18s;color:#9a9dab}
+.mode-btn span{display:block;font-size:12.5px;letter-spacing:2px}
+.mode-btn small{display:block;margin-top:2px;font-size:8.5px;letter-spacing:.5px;color:#6e7686}
+.mode-btn.on{background:linear-gradient(180deg,#e6c98d,#bd934c);color:#281e0c;box-shadow:0 4px 14px rgba(160,110,40,.25)}
+.mode-btn.on small{color:rgba(40,30,12,.7)}
+.mode-btn:hover:not(.on){color:#ddd2b9;background:rgba(255,255,255,.03)}
+a.mode-btn{display:block;text-decoration:none;cursor:pointer}
+.map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.map-card{
+  display:flex;align-items:center;gap:12px;min-height:100px;padding:8px 10px;border-radius:12px;text-align:left;position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,.075);
+  background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  transition:.18s;
+}
+.map-card:hover{border-color:rgba(203,168,104,.4);transform:translateY(-2px)}
+.map-card.sel{
+  border-color:rgba(203,168,104,.75);
+  box-shadow:0 0 0 1px rgba(203,168,104,.35), 0 10px 26px rgba(0,0,0,.3), inset 0 0 30px rgba(203,168,104,.06);
+  background:linear-gradient(160deg,rgba(203,168,104,.1),rgba(255,255,255,.015));
+}
+.map-thumb{width:132px;height:84px;flex:none;border-radius:8px;overflow:hidden;background:radial-gradient(70% 70% at 50% 45%,#162230,#0a0f16);border:1px solid rgba(255,255,255,.05);padding:4px}
+.map-thumb svg{width:100%;height:100%;display:block}
+.map-text{flex:1;min-width:0}
+.map-card-info{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:0;width:100%}
+.map-name{font-family:var(--serif);font-size:15.5px;letter-spacing:2px;color:#eee2cb}
+.map-goal{font-family:var(--num);font-size:10px;color:#c9b184;white-space:nowrap}
+.map-tag{display:block;margin-top:3px;font-size:9px;line-height:1.4;letter-spacing:.6px;color:#707888;white-space:normal}
+.map-card.sel .map-tag{color:#a99b7e}
+.section-title{display:flex;align-items:center;gap:14px;margin:5px 0 9px}
+.section-title::before,.section-title::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(203,168,104,.28))}
+.section-title::after{background:linear-gradient(90deg,rgba(203,168,104,.28),transparent)}
+.section-title span{font-family:var(--serif);font-size:12.5px;letter-spacing:6px;color:#cbb88f;text-indent:6px}
+.nation-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pick-card{
+  position:relative;text-align:left;padding:11px 12px;border-radius:12px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.075);background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  transition:.18s;
+}
+.pick-card::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:var(--c);opacity:.6;transition:.18s}
+.pick-card:hover{border-color:rgba(255,255,255,.18);transform:translateY(-2px);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.pick-card.sel{border-color:var(--c);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 50%,transparent), 0 10px 30px color-mix(in srgb,var(--c) 14%,transparent), inset 0 0 36px color-mix(in srgb,var(--c) 9%,transparent);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(0,0,0,.1))}
+.pick-card.sel::before{opacity:1;height:3px;box-shadow:0 0 12px var(--c)}
+.pc-row{display:flex;align-items:center;gap:10px}
+.pc-glyph{
+  width:36px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none;
+  font-family:var(--serif);font-size:19px;color:#f3ead9;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 55%,#1a2230),color-mix(in srgb,var(--c) 22%,#111722));
+  border:1px solid color-mix(in srgb,var(--c) 55%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+}
+.pick-name{font-family:var(--serif);font-size:18px;letter-spacing:3px;color:#efe5d2}
+.pick-trait{font-size:9.5px;color:color-mix(in srgb,var(--c) 70%,#fff);letter-spacing:1px;margin-top:2px}
+.pick-desc{margin:7px 0 0;font-size:10.5px;line-height:1.6;color:#918b7d;min-height:28px}
+.pick-meta{display:flex;gap:10px;margin-top:5px;font-size:9.5px;color:#6f7787;letter-spacing:.5px}
+.pick-meta b{font-family:var(--num);color:#b8ae99;font-weight:500}
+.mp-setup{margin-top:4px;padding:16px 18px;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.038),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.075)}
+.mp-setup-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:12px}
+.mp-title{font-family:var(--serif);font-size:16px;letter-spacing:3px;color:#e9dcc2}
+.mp-sub{font-size:10px;color:#7f8796;letter-spacing:.5px;margin-top:4px}
+.mp-count{display:flex;align-items:center;gap:8px;flex:none}
+.mp-count>span{font-size:9.5px;color:var(--muted);letter-spacing:1px}
+.mp-count .seg button{padding:5px 11px;font-family:var(--num)}
+.mp-rows{display:grid;gap:7px}
+.mp-row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.05)}
+.mp-pnum{width:52px;flex:none;font-size:10.5px;letter-spacing:1px;color:#bdb29c;font-family:var(--num)}
+.mp-flag{width:8px;height:8px;border-radius:2px;background:var(--c);box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent);flex:none}
+.mp-select{flex:0 0 160px;padding:6px 9px;border-radius:7px;background:#121822;border:1px solid rgba(255,255,255,.1);color:#e1d6c0;font-size:11.5px;letter-spacing:1px;outline:none;cursor:pointer}
+.mp-select:focus{border-color:rgba(203,168,104,.5)}
+.mp-select option{background:#121822;color:#e1d6c0}
+.mp-trait{font-size:10px;color:#7f8796;letter-spacing:.5px;margin-left:auto}
+.mp-note{margin-top:10px;font-size:9.5px;line-height:1.7;color:#6d7584;letter-spacing:.4px}
+.sel-mark{
+  position:absolute;right:11px;top:12px;width:17px;height:17px;border-radius:50%;
+  background:var(--c);color:#0b0f15;font-size:10px;display:grid;place-items:center;font-weight:900;
+  box-shadow:0 0 12px color-mix(in srgb,var(--c) 70%,transparent);
+}
+.start-row{display:flex;align-items:flex-end;gap:22px;margin-top:14px;flex-wrap:wrap}
+.diff-block{display:flex;flex-direction:column;gap:7px}
+.diff-label{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.seg{display:flex;padding:3px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);gap:2px}
+.seg button{padding:7px 15px;border-radius:7px;font-size:11px;letter-spacing:1px;color:#979ba7;transition:.15s}
+.seg button:hover{color:#d8d0bd}
+.seg button.on{background:linear-gradient(180deg,#e6c98d,#bd934c);color:#281e0c;font-weight:700;box-shadow:0 3px 10px rgba(160,110,40,.25)}
+.diff-desc{font-size:9.5px;color:#6f7787;letter-spacing:.6px}
+.start-go{margin-left:auto;display:flex;align-items:center;gap:10px}
+.start-go .btn.ghost{border-color:rgba(203,168,104,.25);color:#c9b98f}
+.start-foot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.055);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:10px;color:#6d7584;letter-spacing:1px}
+.start-foot button{color:#b9a77f;font-size:10px;text-decoration:underline;text-underline-offset:3px;letter-spacing:1px}
+.start-foot-links{display:flex;align-items:center;gap:16px}
+
+/* ============ 提示 / 遮罩 ============ */
+#toastRoot{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{
+  padding:9px 18px;border-radius:20px;font-size:11.5px;letter-spacing:.8px;color:#e6dcc8;
+  background:rgba(17,23,32,.94);border:1px solid rgba(203,168,104,.28);
+  box-shadow:0 10px 30px rgba(0,0,0,.5);animation:toastIn .25s ease, toastOut .4s ease 2.3s forwards;
+  max-width:86vw;text-align:center;
+}
+.toast.error{border-color:rgba(212,84,72,.45);color:#f0b2a7}
+.toast.good{border-color:rgba(88,185,140,.4);color:#a9e8c1}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-6px)}}
+
+/* 交接幕 */
+#handoff{
+  position:fixed;inset:0;z-index:75;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 42%, color-mix(in srgb,var(--c,#cba864) 16%, transparent), rgba(3,5,9,.95) 62%);
+  backdrop-filter:blur(6px);opacity:0;transition:opacity .25s;
+}
+#handoff.show{opacity:1}
+.ho-card{
+  text-align:center;padding:34px 62px;border-radius:18px;
+  border:1px solid color-mix(in srgb,var(--c) 36%, transparent);
+  background:rgba(10,14,20,.58);box-shadow:0 30px 90px rgba(0,0,0,.6);
+  animation:hoIn .35s cubic-bezier(.2,.9,.3,1.1);
+}
+.ho-kicker{font-size:10px;letter-spacing:3px;color:#8d8577}
+.ho-glyph{
+  width:74px;height:74px;margin:18px auto 12px;border-radius:16px;display:grid;place-items:center;
+  font-family:var(--serif);font-size:38px;color:#f5ead7;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--c) 70%,#1a2230),color-mix(in srgb,var(--c) 22%,#10151d));
+  border:1px solid color-mix(in srgb,var(--c) 60%,transparent);
+  box-shadow:0 0 40px color-mix(in srgb,var(--c) 20%,transparent), inset 0 1px 0 rgba(255,255,255,.15);
+}
+.ho-name{font-family:var(--serif);font-size:40px;letter-spacing:10px;color:#f2e6ce;text-indent:10px}
+.ho-trait{font-size:11px;letter-spacing:2px;color:color-mix(in srgb,var(--c) 65%,#fff);margin-top:6px}
+.ho-player{margin-top:18px;font-family:var(--num);font-size:13px;letter-spacing:4px;color:var(--gold-bright)}
+.ho-line{margin-top:7px;font-size:10px;letter-spacing:2px;color:#7f8796}
+@keyframes hoIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+#aiOverlay{
+  position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:55;
+  display:flex;align-items:center;gap:9px;padding:8px 18px;border-radius:20px;
+  background:rgba(12,17,24,.9);border:1px solid rgba(203,168,104,.25);
+  font-size:11.5px;letter-spacing:1.5px;color:#dccba6;backdrop-filter:blur(6px);
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+.spinner{width:11px;height:11px;border-radius:50%;border:1.5px solid rgba(203,168,104,.25);border-top-color:var(--gold);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+
+/* 结算 */
+.endcard{text-align:center;padding:6px 4px 2px}
+.end-seal{
+  width:74px;height:74px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:34px;border:1px solid rgba(203,168,104,.4);
+  background:radial-gradient(circle at 35% 30%,rgba(238,211,154,.18),rgba(203,168,104,.03));
+  color:#f0d69c;box-shadow:0 0 40px rgba(203,168,104,.12), inset 0 0 20px rgba(203,168,104,.08);
+}
+.end-title{font-family:var(--serif);font-size:27px;letter-spacing:8px;color:#f2e6cd;text-indent:8px}
+.end-sub{margin:7px auto 0;max-width:400px;font-size:11px;line-height:1.8;color:var(--muted);letter-spacing:.6px}
+.end-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.end-stat{padding:10px 6px;border-radius:9px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.05)}
+.end-stat span{display:block;font-size:9.5px;color:var(--muted);letter-spacing:1px}
+.end-stat b{display:block;margin-top:3px;font-family:var(--num);font-size:19px;color:#e6d3a9;font-weight:600}
+.end-quote{margin-top:15px;font-family:var(--serif);font-size:11.5px;letter-spacing:2px;color:#9a8f7a}
+
+/* ============ 自适应 ============ */
+@media (max-width:1180px){
+  #game{grid-template-columns:minmax(0,1fr) 354px;gap:12px;padding:12px}
+  .resources{gap:6px}
+  .res{min-width:98px;padding:6px 9px}
+  .brand{min-width:200px}
+  .brand-sub{display:none}
+  #topbar{gap:14px;padding:0 16px}
+  .top-actions .icon-btn{padding:7px 8px}
+}
+@media (max-width:980px){
+  body{overflow:auto}
+  #topbar{height:auto;min-height:62px;flex-wrap:wrap;padding:10px 14px;gap:10px}
+  .brand{min-width:auto}
+  .brand-title{font-size:17px;letter-spacing:3px}
+  .resources{order:3;width:100%;margin-left:0}
+  .res{flex:1}
+  .top-actions{margin-left:auto}
+  .turnbox{padding-left:0;border-left:0}
+  #game{height:auto;grid-template-columns:1fr;padding:10px}
+  .map-panel{height:62vh;min-height:430px}
+  .sidebar{height:auto}
+  .log-card{height:230px}
+  .map-legend{max-width:calc(100% - 24px);bottom:46px}
+  .map-hint{font-size:10px;white-space:normal;top:auto;bottom:12px;width:92%;max-width:92%}
+  .start-head::after{display:none}
+  .start-inner{justify-content:flex-start;min-height:auto}
+  .mp-setup-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .mp-row{flex-wrap:wrap}
+  .mp-select{flex:1 1 150px}
+  .mp-trait{margin-left:62px;flex-basis:100%}
+  .nation-grid{grid-template-columns:repeat(2,1fr)}
+  .start-go{width:100%;margin-left:0}
+  .start-go .btn{flex:1}
+}
+@media (max-width:560px){
+  .nation-grid{grid-template-columns:1fr}
+  .start-inner{padding:26px 14px}
+  .start-sub{letter-spacing:5px}
+  .res-sub{font-size:9px}
+  .map-legend{display:none}
+  .nc-trait{display:none}
+  .nc-turn{font-size:9px;white-space:nowrap;max-width:124px;text-align:right;line-height:1.4}
+  .mode-switch{width:100%}
+  .mode-btn{flex:1;padding:8px 10px}
+  .mode-btn span{font-size:11.5px;letter-spacing:1px}
+  .map-grid{gap:6px}
+  .map-card{display:block;padding:5px;min-height:0}
+  .map-thumb{width:100%;height:52px;padding:2px}
+  .map-text{margin-top:5px}
+  .map-name{font-size:13px;letter-spacing:1px}
+  .map-goal{font-size:9px}
+  .map-tag{display:none}
+  .mp-setup{padding:13px 12px}
+  .mp-pnum{width:46px}
+  .mp-select{flex:1 1 100%}
+  .mp-trait{margin-left:0;flex-basis:100%}
+  .ho-card{padding:28px 30px;margin:18px}
+  .ho-name{font-size:31px;letter-spacing:7px;text-indent:7px}
+  .ach-grid{grid-template-columns:1fr}
+  .modal-head{padding:16px 17px 10px}
+  .modal-body{padding:5px 17px 14px}
+  .modal-foot{padding:12px 17px 16px}
+  .battle-sides{grid-template-columns:1fr 38px 1fr}
+  .bside .btroop{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar" class="hidden"></header>
+
+  <main id="game" class="hidden">
+    <section class="map-panel">
+      <div class="map-title">
+        <h2>天下形势</h2>
+        <span id="mapSub">六国并立 · 山河待主</span>
+      </div>
+      <div class="map-compass">北</div>
+      <div id="mapHost"></div>
+      <div class="map-legend" id="mapLegend"></div>
+      <div class="map-hint" id="mapHint">点击城池查看详情</div>
+    </section>
+
+    <aside class="sidebar">
+      <div id="nationCard" class="card"></div>
+      <div id="provinceCard" class="card"></div>
+      <div class="card log-card">
+        <div class="log-head"><span>战 报</span><span id="logTurn"></span></div>
+        <div id="log" class="log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="startScreen" class="hidden"></div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
+  <div id="aiOverlay" class="hidden"></div>
+  <div id="handoff" class="hidden"></div>
+</div>
+
+<script>
+'use strict';
+
+/* ==================== 基 础 数 据 ==================== */
+const VERSION = 2;
+const GOAL = 21;
+const AP_MAX = 4;
+const MAX_PLAYERS = 6;
+const SAVE_KEY = 'lieguo_fenghuo_save_v1';
+const PREFS_KEY = 'lieguo_fenghuo_prefs_v1';
+const SEASONS = ['春', '夏', '秋', '冬'];
+const HEX_SIZE = 52;
+const HEX_H = Math.sqrt(3) * HEX_SIZE;
+
+const NATION_DEFS = [
+  {
+    id: 'chixiao', name: '赤霄', short: '赤', color: '#e0574c', trait: '兵锋',
+    traitDesc: '进攻战力 +15%', desc: '尚武之国，铁骑如风。以攻代守，方能席卷八荒。',
+    capitalName: '赤霄城', provinces: ['炎陵', '丹阳', '朱崖', '赤水', '烽原', '长陵'],
+    atk: 0.15
+  },
+  {
+    id: 'xianshuang', name: '玄霜', short: '玄', color: '#5b8def', trait: '坚城',
+    traitDesc: '守城战力 +10%', desc: '北境苦寒，城坚池深。任他千军万马，难越雷池一步。',
+    capitalName: '玄霜城', provinces: ['冰台', '寒川', '幽泉', '苍岭', '朔风', '霜台'],
+    def: 0.10
+  },
+  {
+    id: 'cangwu', name: '苍梧', short: '苍', color: '#46b47b', trait: '沃野',
+    traitDesc: '粮草产出 +20%', desc: '江南沃土，稻浪千里。仓廪实而知礼节，亦可养百万兵。',
+    capitalName: '苍梧城', provinces: ['青溪', '竹海', '翠谷', '南岭', '榕城', '桂岭'],
+    food: 0.20
+  },
+  {
+    id: 'jinzhang', name: '金帐', short: '金', color: '#dca63e', trait: '商道',
+    traitDesc: '金币产出 +25%', desc: '大漠商旅，驼铃不绝。财富即是刀兵，可买天下人心。',
+    capitalName: '金帐城', provinces: ['沙苑', '驼铃', '胡杨', '落日', '荒原', '月牙'],
+    gold: 0.25
+  },
+  {
+    id: 'zichuan', name: '紫川', short: '紫', color: '#9d7be8', trait: '人望',
+    traitDesc: '兵源增长 +25%', desc: '名士云集，人心归附。源源不断的兵源，是久战之本。',
+    capitalName: '紫川城', provinces: ['云梦', '星津', '兰台', '霞岭', '幽兰', '流霞'],
+    manpower: 0.25
+  },
+  {
+    id: 'bailu', name: '白鹿', short: '白', color: '#cfd6e2', trait: '休养',
+    traitDesc: '我军战损 -15%', desc: '白鹿衔芝，善养士卒。以最小的代价，磨垮最强的敌人。',
+    capitalName: '白鹿城', provinces: ['雪原', '玉门', '银滩', '鹤汀', '霜林', '寒潭'],
+    loss: -0.15
+  }
+];
+
+const TERRAIN = {
+  capital:  { name: '都城', glyph: '城', def: 0.35, food: 2,  gold: 3,  pop: 22, troops: 650, fort: 1, farm: 1, market: 1 },
+  plain:    { name: '平原', glyph: '原', def: 0.00, food: 3,  gold: 1,  pop: 17, troops: 420, fort: 0, farm: 0, market: 0 },
+  hill:     { name: '丘陵', glyph: '丘', def: 0.15, food: 0,  gold: 0,  pop: 14, troops: 330, fort: 0, farm: 0, market: 0 },
+  forest:   { name: '森林', glyph: '林', def: 0.10, food: 1,  gold: 0,  pop: 13, troops: 300, fort: 0, farm: 0, market: 0 },
+  mountain: { name: '山地', glyph: '山', def: 0.30, food: -1, gold: -1, pop: 11, troops: 280, fort: 0, farm: 0, market: 0 },
+  royal:    { name: '王城', glyph: '王', def: 0.50, food: 3,  gold: 5,  pop: 30, troops: 1100, fort: 2, farm: 1, market: 1 },
+  water:    { name: '水域', glyph: '水', def: 0, food: 0, gold: 0, pop: 0, troops: 0, fort: 0, farm: 0, market: 0 }
+};
+
+const MAP_DEFS = [
+  {
+    id: 'sixfold', name: '六合', goal: 21, tag: '经典 · 环抱中原',
+    desc: '六国环抱中原，四战之地。进退均衡，最适合初次争霸。',
+    build: buildSixfold
+  },
+  {
+    id: 'greatriver', name: '长河', goal: 24, tag: '狭长 · 南北对峙',
+    desc: '大河东流，南北两岸各据三国。三处渡口，便是天下咽喉。',
+    build: buildGreatRiver
+  },
+  {
+    id: 'passes', name: '关山', goal: 21, tag: '险峻 · 易守难攻',
+    desc: '群山如屏，关隘如锁。粮道艰难，每一座城都要用血来换。',
+    build: () => buildSixfold({ mountains: true })
+  }
+];
+
+function mapDef(id) {
+  return MAP_DEFS.find(m => m.id === id) || MAP_DEFS[0];
+}
+
+/* ==================== 名 将 ==================== */
+const GENERALS = [
+  { id: 'baiqi', name: '白起', title: '杀神', cost: 900, atk: 0.08, desc: '进攻战力 +8%' },
+  { id: 'wangjian', name: '王翦', title: '老成', cost: 900, atk: 0.06, loss: -0.05, desc: '进攻 +6%，战损 -5%' },
+  { id: 'limu', name: '李牧', title: '北疆', cost: 850, def: 0.06, loss: -0.05, desc: '守城 +6%，战损 -5%' },
+  { id: 'lianpo', name: '廉颇', title: '坚壁', cost: 800, def: 0.08, desc: '守城战力 +8%' },
+  { id: 'sunwu', name: '孙武', title: '兵圣', cost: 1000, atk: 0.05, def: 0.05, desc: '攻守战力 +5%' },
+  { id: 'wuqi', name: '吴起', title: '军神', cost: 950, atk: 0.05, manpower: 0.08, desc: '进攻 +5%，兵源 +8%' },
+  { id: 'guanzhong', name: '管仲', title: '富国', cost: 800, gold: 0.10, desc: '金币产出 +10%' },
+  { id: 'lilei', name: '李悝', title: '尽地力', cost: 750, food: 0.12, desc: '粮草产出 +12%' },
+  { id: 'fanli', name: '范蠡', title: '陶朱', cost: 850, gold: 0.06, manpower: 0.06, desc: '金币 +6%，兵源 +6%' }
+];
+const STARTING_GENERALS = {
+  chixiao: 'baiqi', xianshuang: 'limu', cangwu: 'lilei',
+  jinzhang: 'guanzhong', zichuan: 'sunwu', bailu: 'lianpo'
+};
+function generalById(id) { return GENERALS.find(g => g.id === id) || null; }
+
+const SEASON_MODS = [
+  { name: '春', short: '粮+10% 兵+5%', gold: 1, food: 1.10, manpower: 1.05, atk: 0, def: 0 },
+  { name: '夏', short: '攻+8% 粮-5%', gold: 1, food: 0.95, manpower: 1, atk: 0.08, def: 0 },
+  { name: '秋', short: '金+15% 粮+5%', gold: 1.15, food: 1.05, manpower: 1, atk: 0, def: 0 },
+  { name: '冬', short: '守+10% 粮-10%', gold: 1, food: 0.90, manpower: 1, atk: 0, def: 0.10 }
+];
+function seasonMod() { return SEASON_MODS[(state.turn - 1) % 4]; }
+
+/* ==================== 功 业 ==================== */
+const ACH_KEY = 'lieguo_fenghuo_achievements_v1';
+const ACHIEVEMENTS = [
+  { id: 'first_blood', icon: '锋', name: '初露锋芒', desc: '赢下第一场会战',
+    test: s => s.nations.some(n => n.isHuman && (n.stats?.wins || 0) > 0) },
+  { id: 'battles20', icon: '战', name: '百战之师', desc: '一局中经历 20 场会战',
+    test: s => s.stats.battles >= 20 },
+  { id: 'rich', icon: '金', name: '富可敌国', desc: '国库金币达到 5,000',
+    test: s => s.nations.some(n => n.isHuman && n.gold >= 5000) },
+  { id: 'legion', icon: '军', name: '万军之主', desc: '总兵力达到 10,000',
+    test: s => s.nations.some(n => n.isHuman && troopsIn(s, n.id) >= 10000) },
+  { id: 'generals3', icon: '贤', name: '名将如云', desc: '一位君主延揽 3 位名将',
+    test: s => s.nations.some(n => n.isHuman && (n.generals || []).length >= 3) },
+  { id: 'allies2', icon: '盟', name: '合纵连横', desc: '同时拥有 2 个盟约',
+    test: s => s.nations.some(n => n.isHuman && alliesFor(s, n.id) >= 2) },
+  { id: 'clean', icon: '谋', name: '兵不血刃', desc: '以极小的代价攻下一座城',
+    test: s => s.nations.some(n => n.isHuman && (n.stats?.cleanCaptures || 0) >= 1) },
+  { id: 'capital', icon: '王', name: '问鼎王城', desc: '攻占一座都城或王城',
+    test: s => s.nations.some(n => n.isHuman && (n.stats?.capitalsTaken || 0) >= 1) },
+  { id: 'win_river', icon: '河', name: '长河霸主', desc: '在长河地图取得胜利',
+    test: s => s.overInfo?.type === 'victory' && s.mapId === 'greatriver' },
+  { id: 'win_passes', icon: '关', name: '关山破阵', desc: '在关山地图取得胜利',
+    test: s => s.overInfo?.type === 'victory' && s.mapId === 'passes' },
+  { id: 'six_humans', icon: '席', name: '六人同席', desc: '开启一局 6 人同屏游戏',
+    test: s => s.humanIds.length === 6 },
+  { id: 'unify', icon: '统', name: '一统山河', desc: '在任意模式中赢得一局',
+    test: s => s.overInfo?.type === 'victory' }
+];
+
+function troopsIn(s, id) {
+  return s.tiles.filter(t => t.nationId === id).reduce((sum, t) => sum + t.troops, 0);
+}
+function alliesFor(s, humanId) {
+  return s.nations.filter(n => !n.isHuman && !n.eliminated && (n.allies?.[humanId] || 0) >= s.turn).length;
+}
+
+const DIFFICULTY = {
+  easy:   { name: '轻松', eco: 0.82, atk: 0.90, actions: 2, troop: 0.90, gold: 300, desc: '列国倦战，府库充盈，适合初出茅庐。' },
+  normal: { name: '标准', eco: 1.00, atk: 1.00, actions: 3, troop: 1.00, gold: 0,   desc: '势均力敌，各凭手腕。' },
+  hard:   { name: '困难', eco: 1.15, atk: 1.08, actions: 4, troop: 1.12, gold: 0,   desc: '虎狼环伺，步步惊心，唯有奇谋可胜。' }
+};
+
+const BUILD_COST = { farm: 180, market: 220, fort: 280 };
+const BUILD_MAX = 3;
+const RECRUIT_GOLD = 2;
+const RECRUIT_MANPOWER = 1;
+const FOOD_PER_TROOP = 0.03;
+const MANPOWER_CAP = 2500;
+const ALLY_TURNS = 8;
+const GIFT_COST = 180;
+const ALLY_COST = 450;
+
+/* ==================== 运 行 时 状 态 ==================== */
+let state = null;
+let saveExists = false;
+let saveTimer = null;
+let audioCtx = null;
+let achievements = new Set();
+
+let prefs = {
+  sound: true, nation: 'chixiao', difficulty: 'normal',
+  setupMode: 'solo', playerCount: 2, mapId: 'sixfold',
+  multiNations: ['chixiao', 'xianshuang', 'cangwu', 'jinzhang', 'zichuan', 'bailu']
+};
+
+const ui = {
+  selected: null,
+  mode: null,
+  source: null,
+  pending: null,
+  selectedNation: 'chixiao',
+  difficulty: 'normal',
+  setupMode: 'solo',
+  playerCount: 2,
+  mapId: 'sixfold',
+  multiNations: ['chixiao', 'xianshuang', 'cangwu', 'jinzhang', 'zichuan', 'bailu'],
+  endShown: false,
+  prevRes: null,
+  modalResolve: null,
+  modalOpen: false
+};
+
+/* ==================== 工 具 ==================== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rand = (a, b) => a + Math.random() * (b - a);
+const randi = (a, b) => Math.floor(rand(a, b + 1));
+const fmt = n => Math.round(n).toLocaleString('zh-CN');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const season = () => SEASONS[(state.turn - 1) % 4];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function tile(id) { return state ? state.tiles.find(t => t.id === id) : null; }
+function nationById(id) { return state ? state.nations.find(n => n.id === id) : null; }
+function player() { return nationById(state.playerId); }
+function humanNations() { return state ? state.nations.filter(n => n.isHuman) : []; }
+function humanIndex(id) { return state ? state.humanIds.indexOf(id) : -1; }
+function humanLabel(id) {
+  const idx = humanIndex(id);
+  return idx >= 0 ? `玩家${idx + 1}` : '列国';
+}
+function isHumanId(id) { const n = nationById(id); return !!(n && n.isHuman); }
+function relOf(ai, humanId = state.playerId) {
+  if (!ai || !ai.relations) return 50;
+  return ai.relations[humanId] ?? 50;
+}
+function setRel(ai, humanId, value) {
+  if (!ai || !humanId) return;
+  if (!ai.relations) ai.relations = {};
+  ai.relations[humanId] = clamp(Math.round(value), 0, 100);
+}
+function allyUntilOf(ai, humanId = state.playerId) {
+  if (!ai || !ai.allies) return 0;
+  return ai.allies[humanId] || 0;
+}
+function setAllyUntil(ai, humanId, value) {
+  if (!ai || !humanId) return;
+  if (!ai.allies) ai.allies = {};
+  ai.allies[humanId] = Math.max(0, Math.round(value));
+}
+function activeAllies() {
+  if (!state) return [];
+  return state.nations.filter(n => !n.isHuman && !n.eliminated && allyUntilOf(n, state.playerId) >= state.turn);
+}
+function aliveHumanIndices() {
+  if (!state) return [];
+  return state.humanIds
+    .map((id, i) => ({ id, i }))
+    .filter(x => countTiles(x.id) > 0 && !nationById(x.id).eliminated)
+    .map(x => x.i);
+}
+function nextAliveHumanIndex(after) {
+  const list = aliveHumanIndices();
+  return list.find(i => i > after) ?? -1;
+}
+function countTiles(id) { return state.tiles.filter(t => t.nationId === id).length; }
+function nationTroops(id) { return state.tiles.filter(t => t.nationId === id).reduce((s, t) => s + t.troops, 0); }
+function isPlayerTile(t) { return !!t && t.nationId === state.playerId; }
+function playerTileSelected() { const t = tile(ui.selected); return isPlayerTile(t) ? t : null; }
+function nationName(id) { const n = id ? nationById(id) : null; return n ? n.name : '中立'; }
+function nationColor(id) { const n = id ? nationById(id) : null; return n ? n.color : '#8b93a3'; }
+
+const HEX_DIRS = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
+function neighbors(t) {
+  const out = [];
+  for (const [dq, dr] of HEX_DIRS) {
+    const n = state.tiles.find(x => x.q === t.q + dq && x.r === t.r + dr);
+    if (n && !n.impassable) out.push(n);
+  }
+  return out;
+}
+function hexDist(t) { return (Math.abs(t.q) + Math.abs(t.r) + Math.abs(t.q + t.r)) / 2; }
+function hexXY(q, r) { return { x: 1.5 * HEX_SIZE * q, y: HEX_H * (r + q / 2) }; }
+function hexPointsStr() {
+  const s = HEX_SIZE, h = HEX_H;
+  return [[s, 0], [s / 2, h / 2], [-s / 2, h / 2], [-s, 0], [-s / 2, -h / 2], [s / 2, -h / 2]]
+    .map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+}
+const HEX_POINTS = hexPointsStr();
+
+/* ==================== 地 图 生 成 ==================== */
+function buildWorld(mapId = 'sixfold') {
+  return mapDef(mapId).build();
+}
+
+function buildSixfold(options = {}) {
+  const mountainous = !!options.mountains;
+  const raw = [];
+  for (let q = -3; q <= 3; q++) {
+    for (let r = -3; r <= 3; r++) {
+      if (Math.abs(q + r) > 3) continue;
+      const { x, y } = hexXY(q, r);
+      raw.push({ q, r, x, y, ring: hexDist({ q, r }) });
+    }
+  }
+
+  const tiles = [];
+  let idn = 0;
+  for (const o of raw) {
+    const t = {
+      id: 't' + (idn++), q: o.q, r: o.r, x: o.x, y: o.y, ring: o.ring,
+      name: '', nationId: null, pop: 0, terrain: 'plain', fort: 0, farm: 0, market: 0,
+      troops: 0, isCapital: false, sector: null
+    };
+    const deg = ((Math.atan2(o.y, o.x) * 180 / Math.PI) + 360) % 360;
+    t.deg = deg;
+    t.sector = o.ring === 0 ? null : Math.floor(deg / 60) % 6;
+    tiles.push(t);
+  }
+
+  const center = tiles.find(t => t.ring === 0);
+  center.name = mountainous ? '天关' : '中原';
+  center.terrain = 'royal';
+  center.pop = 30;
+  center.troops = mountainous ? 1400 : 1100;
+  center.fort = mountainous ? 3 : 2;
+  center.farm = 1;
+  center.market = 1;
+
+  for (let sector = 0; sector < 6; sector++) {
+    const def = NATION_DEFS[sector];
+    const group = tiles.filter(t => t.sector === sector);
+    const centerAngle = sector * 60 + 30;
+    const ring2 = group.filter(t => t.ring === 2);
+    const angleDiff = t => {
+      const d = Math.abs(t.deg - centerAngle) % 360;
+      return d > 180 ? 360 - d : d;
+    };
+    ring2.sort((a, b) => angleDiff(a) - angleDiff(b));
+    const cap = ring2[0];
+    cap.isCapital = true;
+    cap.terrain = 'capital';
+    cap.name = def.capitalName;
+
+    const mid = group.find(t => t.ring === 2 && t !== cap);
+    if (mountainous && mid) mid.terrain = 'hill';
+    const outer = group.filter(t => t.ring === 3).sort((a, b) => a.deg - b.deg);
+    const outerTypes = mountainous ? ['mountain', 'mountain', 'forest'] : ['mountain', 'forest', 'hill'];
+    outer.forEach((t, i) => { t.terrain = outerTypes[i % 3]; });
+
+    const rest = group.filter(t => t !== cap).sort((a, b) => a.deg - b.deg);
+    def.provinces.forEach((name, i) => { if (rest[i]) rest[i].name = name; });
+
+    for (const t of group) {
+      t.nationId = def.id;
+      const base = TERRAIN[t.terrain];
+      t.pop = base.pop;
+      t.troops = base.troops;
+      t.fort = base.fort;
+      t.farm = base.farm;
+      t.market = base.market;
+      if (!t.name) t.name = '边城';
+    }
+  }
+
+  return tiles;
+}
+
+/* 长河：南北两岸各三国，中间一条大河与三处渡口 */
+function buildGreatRiver() {
+  const COLS = 11, ROWS = 5;
+  const layout = [
+    'AAAABBBCCCC',
+    'AAABBBBCCC*',
+    '~~~~~~~~~~~',
+    '*DDDEEEFFFF',
+    'DDDDEEEEFFF'
+  ];
+  const river = ['~', '*', '~', '~', '~', '*', '~', '~', '~', '*', '~'];
+  const grid = [layout[0], layout[1], river, layout[3], layout[4]];
+  const tiles = [];
+  let idn = 0;
+
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const ch = grid[row][col];
+      const q = col;
+      const r = row - Math.floor(col / 2);
+      const { x, y } = hexXY(q, r);
+      const water = ch === '~';
+      const t = {
+        id: 't' + (idn++), q, r, x, y, ring: 0, deg: 0, sector: null, col, row,
+        name: '', nationId: null, pop: 0, terrain: water ? 'water' : 'plain',
+        fort: 0, farm: 0, market: 0, troops: 0, isCapital: false,
+        impassable: water, zone: /[A-F]/.test(ch) ? ch : null
+      };
+      tiles.push(t);
+    }
+  }
+
+  const capitals = {
+    A: [0, 1], B: [0, 5], C: [0, 9],
+    D: [4, 1], E: [4, 5], F: [3, 9]
+  };
+  NATION_DEFS.forEach((def, idx) => {
+    const letter = 'ABCDEF'[idx];
+    const zone = tiles.filter(t => t.zone === letter);
+    const [cr, cc] = capitals[letter];
+    const cap = zone.find(t => t.row === cr && t.col === cc) || zone[0];
+    cap.isCapital = true;
+    cap.terrain = 'capital';
+    cap.name = def.capitalName;
+    const rest = zone.filter(t => t !== cap).sort((a, b) => {
+      const da = Math.abs(a.col - cap.col) + Math.abs(a.row - cap.row) * 1.5;
+      const db = Math.abs(b.col - cap.col) + Math.abs(b.row - cap.row) * 1.5;
+      return da - db || a.col - b.col || a.row - b.row;
+    });
+    const types = ['plain', 'plain', 'hill', 'hill', 'forest', 'mountain'];
+    rest.forEach((t, i) => {
+      t.terrain = types[i % types.length];
+      t.name = def.provinces[i] || '边城';
+    });
+    for (const t of zone) {
+      t.nationId = def.id;
+      t.impassable = false;
+      const base = TERRAIN[t.terrain];
+      t.pop = base.pop;
+      t.troops = base.troops;
+      t.fort = base.fort;
+      t.farm = base.farm;
+      t.market = base.market;
+    }
+  });
+
+  const neutrals = [
+    { row: 2, col: 1, name: '孟津', terrain: 'plain', fort: 2, troops: 500, pop: 16 },
+    { row: 2, col: 5, name: '白马渡', terrain: 'plain', fort: 2, troops: 520, pop: 17 },
+    { row: 2, col: 9, name: '清河渡', terrain: 'plain', fort: 2, troops: 480, pop: 15 },
+    { row: 1, col: 10, name: '东关', terrain: 'mountain', fort: 3, troops: 820, pop: 12 },
+    { row: 3, col: 0, name: '西关', terrain: 'mountain', fort: 3, troops: 780, pop: 12 }
+  ];
+  for (const nd of neutrals) {
+    const t = tiles.find(x => x.row === nd.row && x.col === nd.col);
+    if (!t) continue;
+    t.name = nd.name;
+    t.terrain = nd.terrain;
+    t.fort = nd.fort;
+    t.troops = nd.troops;
+    t.pop = nd.pop;
+    t.farm = 0;
+    t.market = 0;
+  }
+
+  for (const t of tiles) {
+    if (!t.impassable) continue;
+    t.name = '';
+    t.terrain = 'water';
+    t.pop = 0;
+    t.troops = 0;
+    t.fort = 0;
+  }
+  return tiles;
+}
+
+/* ==================== 经 济 ==================== */
+function tileGold(t) {
+  return Math.max(1, Math.round(t.pop * 1.35 + t.market * 10 + TERRAIN[t.terrain].gold * 3));
+}
+function tileFood(t) {
+  return Math.max(1, Math.round(12 + t.farm * 7 + TERRAIN[t.terrain].food * 2));
+}
+function tileManpower(t) {
+  return Math.max(1, Math.round(t.pop * 1.3 + 4));
+}
+function generalBonuses(n) {
+  const b = { atk: 0, def: 0, gold: 0, food: 0, manpower: 0, loss: 0 };
+  if (!n || !Array.isArray(n.generals)) return b;
+  for (const id of n.generals) {
+    const g = generalById(id);
+    if (!g) continue;
+    for (const k of Object.keys(b)) b[k] += g[k] || 0;
+  }
+  return b;
+}
+function ownedGeneralIds() {
+  const owned = new Set();
+  if (state) for (const n of state.nations) for (const id of (n.generals || [])) owned.add(id);
+  return owned;
+}
+function availableGenerals() {
+  const owned = ownedGeneralIds();
+  return GENERALS.filter(g => !owned.has(g.id));
+}
+function incomeOf(n) {
+  if (!n) return { gold: 0, food: 0, manpower: 0 };
+  let gold = 0, food = 0, manpower = 0;
+  for (const t of state.tiles) {
+    if (t.nationId !== n.id) continue;
+    gold += tileGold(t);
+    food += tileFood(t);
+    manpower += tileManpower(t);
+  }
+  const eco = n.isHuman ? 1 : DIFFICULTY[state.difficulty].eco;
+  const gb = generalBonuses(n);
+  const sm = seasonMod();
+  gold = Math.round(gold * (1 + (n.bonus.gold || 0) + gb.gold) * eco * sm.gold);
+  food = Math.round(food * (1 + (n.bonus.food || 0) + gb.food) * eco * sm.food);
+  manpower = Math.round(manpower * (1 + (n.bonus.manpower || 0) + gb.manpower) * eco * sm.manpower);
+  return { gold, food, manpower };
+}
+function upkeepOf(n) {
+  return Math.round(nationTroops(n.id) * FOOD_PER_TROOP);
+}
+function collect(n) {
+  if (!n || n.eliminated) return null;
+  const inc = incomeOf(n);
+  const up = upkeepOf(n);
+  n.gold += inc.gold;
+  n.manpower = Math.min(MANPOWER_CAP, n.manpower + inc.manpower);
+  n.food += inc.food - up;
+  let starved = false;
+  if (n.food < 0) {
+    n.food = 0;
+    starved = true;
+    for (const t of state.tiles) {
+      if (t.nationId === n.id) t.troops = Math.max(20, Math.round(t.troops * 0.93));
+    }
+    if (n.isPlayer) log('粮草断绝，军中乏食，各城兵力折损一成', 'event');
+  }
+  return { ...inc, upkeep: up, net: inc.food - up, starved };
+}
+
+/* ==================== 战 斗 ==================== */
+function defenseOf(t) {
+  const dn = t.nationId ? nationById(t.nationId) : null;
+  const gb = dn ? generalBonuses(dn) : null;
+  return Math.round(t.troops * (1 + t.fort * 0.12 + TERRAIN[t.terrain].def + (dn ? (dn.bonus.def || 0) + gb.def : 0) + seasonMod().def));
+}
+function attackBonusOf(n) {
+  const diffAtk = n.isHuman ? 0 : (DIFFICULTY[state.difficulty].atk - 1);
+  return 1 + (n.bonus.atk || 0) + diffAtk + generalBonuses(n).atk + seasonMod().atk + (n.buff ? n.buff.atk : 0);
+}
+function winChance(src, dst, sent) {
+  const an = nationById(src.nationId);
+  const A = sent * attackBonusOf(an);
+  const D = defenseOf(dst);
+  if (A <= 0) return 0;
+  const p = 0.5 + 0.5 * Math.tanh(1.8 * (A - D) / Math.max(1, A + D));
+  return clamp(p, 0.03, 0.97);
+}
+
+function resolveBattle(srcId, dstId, sent) {
+  const src = tile(srcId), dst = tile(dstId);
+  const an = nationById(src.nationId);
+  const dn = dst.nationId ? nationById(dst.nationId) : null;
+  sent = clamp(Math.round(sent), 1, src.troops);
+
+  const aBonus = attackBonusOf(an);
+  const dBonus = 1 + dst.fort * 0.12 + TERRAIN[dst.terrain].def + (dn ? (dn.bonus.def || 0) : 0);
+  const defTroops = dst.troops;
+  const A = sent * aBonus;
+  const D = defTroops * dBonus;
+  const aEff = A * rand(0.90, 1.10);
+  const dEff = D * rand(0.90, 1.10);
+  const win = aEff > dEff;
+  const atkName = an.name;
+  const defName = dn ? dn.name : '中立';
+
+  src.troops -= sent;
+  let atkLoss = 0, defLoss = 0, survivors = 0, loot = 0;
+
+  if (win) {
+    defLoss = defTroops;
+    const rate = clamp((dEff / aEff) * 0.78, 0.03, 0.85) * (1 + (an.bonus.loss || 0) + generalBonuses(an).loss);
+    atkLoss = sent > 1 ? Math.min(sent - 1, Math.round(sent * rate)) : 0;
+    survivors = sent - atkLoss;
+    loot = Math.round(25 + dst.pop * 6 + dst.fort * 35 + (dst.isCapital ? 220 : 0) + (dst.nationId === null ? 180 : 0));
+    an.gold += loot;
+    dst.nationId = an.id;
+    dst.troops = survivors;
+    dst.fort = Math.max(0, dst.fort - 1);
+
+    if (dn) {
+      if (an.isHuman && !dn.isHuman) {
+        setRel(dn, an.id, relOf(dn, an.id) - 38);
+        for (const o of state.nations) {
+          if (!o.isHuman && o.id !== an.id && o.id !== dn.id) setRel(o, an.id, relOf(o, an.id) - 5);
+        }
+      }
+      if (an.isHuman) {
+        if (dst.isCapital) log(`攻陷 ${dn.name} 都城 ${dst.name}，缴获 ${fmt(loot)} 金！`, 'war', an);
+        else log(`夺取 ${dn.name} 的 ${dst.name}，缴获 ${fmt(loot)} 金`, 'war', an);
+        if (!dn.isHuman && allyUntilOf(dn, an.id) >= state.turn) {
+          setAllyUntil(dn, an.id, 0);
+          setRel(dn, an.id, relOf(dn, an.id) - 30);
+          log(`背盟出征！与 ${dn.name} 的盟约就此破裂`, 'dip');
+        }
+      } else if (dn.isHuman) {
+        const dl = state.multiplayer ? `${humanLabel(dn.id)} 的 ` : '';
+        log(`${atkName} 攻陷 ${dl}${dst.name}，${dst.isCapital ? '都城失守！' : '城池失守'}`, 'war', an);
+      } else {
+        log(`${atkName} 攻取 ${defName} 的 ${dst.name}`, 'war', an);
+      }
+    } else {
+      log(`${an.isHuman ? '攻取' : an.name + ' 攻取'}中立之地 ${dst.name}，获金 ${fmt(loot)}`, 'war', an);
+    }
+  } else {
+    atkLoss = Math.min(sent, Math.round(sent * rand(0.72, 0.96)));
+    survivors = sent - atkLoss;
+    src.troops += survivors;
+    const back = clamp((aEff / dEff) * 0.55, 0.02, 0.55) * (1 + (dn ? (dn.bonus.loss || 0) + generalBonuses(dn).loss : 0));
+    defLoss = Math.min(defTroops - 1, Math.round(defTroops * back));
+    dst.troops = Math.max(1, defTroops - defLoss);
+
+    if (dn) {
+      if (an.isHuman) log(`强攻 ${dst.name} 失利，折损 ${fmt(atkLoss)} 兵`, 'war', an);
+      else if (dn.isHuman) {
+        const dl = state.multiplayer ? `${humanLabel(dn.id)} 的 ` : '';
+        log(`${atkName} 来犯 ${dl}${dst.name}，已被击退`, 'war', an);
+      }
+      else log(`${atkName} 强攻 ${defName} 的 ${dst.name} 受挫`, 'war', an);
+    } else {
+      log(`${atkName} 强攻中原受挫，折损 ${fmt(atkLoss)} 兵`, 'war', an);
+    }
+  }
+
+  an.stats = an.stats || { battles: 0, wins: 0, tilesConquered: 0, troopsLost: 0, cleanCaptures: 0, capitalsTaken: 0 };
+  an.stats.battles++;
+  an.stats.troopsLost += atkLoss;
+  if (win) {
+    an.stats.wins++;
+    an.stats.tilesConquered++;
+    if (dst.isCapital || dst.terrain === 'royal') an.stats.capitalsTaken = (an.stats.capitalsTaken || 0) + 1;
+    if (atkLoss <= Math.max(12, sent * 0.05)) an.stats.cleanCaptures = (an.stats.cleanCaptures || 0) + 1;
+  }
+  if (dn) {
+    dn.stats = dn.stats || { battles: 0, wins: 0, tilesConquered: 0, troopsLost: 0, cleanCaptures: 0, capitalsTaken: 0 };
+    dn.stats.battles++;
+    dn.stats.troopsLost += defLoss;
+    if (!win) dn.stats.wins++;
+  }
+  state.stats.battles++;
+  if (win) state.stats.wins++;
+  if (an.isHuman) state.stats.troopsLost += atkLoss;
+  if (dn && dn.isHuman) state.stats.troopsLost += defLoss;
+
+  checkEliminations();
+  evaluateEnd();
+
+  return {
+    srcName: src.name, dstName: dst.name, atkName, defName,
+    attackerId: an.id, defenderId: dn ? dn.id : null,
+    attackerIsHuman: an.isHuman, defenderIsHuman: !!(dn && dn.isHuman),
+    involvesHuman: an.isHuman || !!(dn && dn.isHuman),
+    win, sent, defTroops, atkEff: Math.round(aEff), defEff: Math.round(dEff),
+    atkLoss, defLoss, survivors, loot,
+    terrain: TERRAIN[dst.terrain].name, fort: dst.fort,
+    attackerColor: an.color, defenderColor: dn ? dn.color : '#8b93a3'
+  };
+}
+
+function checkEliminations() {
+  for (const n of state.nations) {
+    if (n.eliminated) continue;
+    if (countTiles(n.id) === 0) {
+      n.eliminated = true;
+      if (n.allies) for (const h of Object.keys(n.allies)) n.allies[h] = 0;
+      const who = n.isHuman && state.multiplayer ? `${humanLabel(n.id)} · ` : '';
+      log(`${who}<b>${n.name}</b> 社稷倾覆，就此灭亡`, 'war');
+      if (n.generals && n.generals.length) {
+        log(`${n.name} 帐下名将流落列国，可再度延揽`, 'dip');
+        n.generals = [];
+      }
+    }
+  }
+}
+
+function evaluateEnd() {
+  if (!state || state.overInfo) return state ? state.overInfo : null;
+  const humans = state.nations.filter(n => n.isHuman);
+  const aliveHumans = humans.filter(n => !n.eliminated && countTiles(n.id) > 0);
+  if (aliveHumans.length === 0) {
+    return setEnd('defeat', '山河破碎', '宗庙倾覆，社稷无存。天下再无你们的旗号。');
+  }
+  const goal = state.goal || GOAL;
+  const winner = aliveHumans.find(n => countTiles(n.id) >= goal);
+  if (winner) {
+    const pre = state.multiplayer ? `${humanLabel(winner.id)} · ` : '';
+    return setEnd('victory', '霸业已成', `${pre}${winner.name} 坐拥 ${countTiles(winner.id)} 城，诸侯望风而降。`, { winnerId: winner.id });
+  }
+  const aiWinner = state.nations.find(n => !n.isHuman && !n.eliminated && countTiles(n.id) >= goal);
+  if (aiWinner) {
+    return setEnd('defeat', '大势已去', `${aiWinner.name} 已坐拥 ${goal} 城，天下归心，再战无益。`);
+  }
+  const aliveAI = state.nations.filter(n => !n.isHuman && !n.eliminated && countTiles(n.id) > 0);
+  if (aliveAI.length === 0 && aliveHumans.length === 1) {
+    const w = aliveHumans[0];
+    const pre = state.multiplayer ? `${humanLabel(w.id)} · ` : '';
+    return setEnd('victory', '六合归一', `${pre}${w.name} 独霸天下，六国尽入版图。`, { winnerId: w.id });
+  }
+  return null;
+}
+
+function setEnd(type, title, sub, meta = {}) {
+  state.overInfo = { type, title, sub, winnerId: meta.winnerId || null };
+  state.over = true;
+  state.phase = 'over';
+  localStorage.removeItem(SAVE_KEY);
+  saveExists = false;
+  log(type === 'victory' ? `<b>${title}</b> · ${sub}` : `<b>${title}</b> · ${sub}`, type === 'victory' ? 'event' : 'war');
+  return state.overInfo;
+}
+
+/* ==================== 新 局 / 存 档 ==================== */
+function createGame(playerId, difficulty, options = {}) {
+  const diff = DIFFICULTY[difficulty] ? difficulty : 'normal';
+  const mapId = mapDef(options.mapId).id;
+  const map = mapDef(mapId);
+  let humanIds = (Array.isArray(options.humanNations) && options.humanNations.length)
+    ? options.humanNations.filter(id => NATION_DEFS.some(d => d.id === id))
+    : [playerId];
+  humanIds = [...new Set(humanIds)].slice(0, MAX_PLAYERS);
+  if (!humanIds.length) humanIds = ['chixiao'];
+  const firstHuman = humanIds[0];
+  const nations = NATION_DEFS.map(d => ({
+    id: d.id, name: d.name, short: d.short, color: d.color,
+    trait: d.trait, traitDesc: d.traitDesc,
+    bonus: { atk: d.atk || 0, def: d.def || 0, food: d.food || 0, gold: d.gold || 0, manpower: d.manpower || 0, loss: d.loss || 0 },
+    isHuman: humanIds.includes(d.id),
+    isPlayer: d.id === firstHuman,
+    eliminated: false,
+    relations: {},
+    allies: {},
+    generals: STARTING_GENERALS[d.id] ? [STARTING_GENERALS[d.id]] : [],
+    stats: { battles: 0, wins: 0, tilesConquered: 0, troopsLost: 0, cleanCaptures: 0, capitalsTaken: 0 },
+    buff: null,
+    gold: humanIds.includes(d.id) ? 1200 + DIFFICULTY[diff].gold : 900,
+    food: 800,
+    manpower: 600
+  }));
+  const tiles = buildWorld(mapId);
+  if (DIFFICULTY[diff].troop !== 1) {
+    for (const t of tiles) {
+      if (t.nationId && !t.isCapital) t.troops = Math.round(t.troops * DIFFICULTY[diff].troop);
+    }
+  }
+  for (const n of nations) {
+    if (n.isHuman) continue;
+    for (const h of humanIds) {
+      n.relations[h] = randi(52, 64);
+      n.allies[h] = 0;
+    }
+  }
+  state = {
+    version: VERSION,
+    turn: 1,
+    ap: AP_MAX,
+    phase: 'player',
+    playerId: firstHuman,
+    humanIds,
+    activeIndex: 0,
+    multiplayer: humanIds.length > 1,
+    mapId,
+    difficulty: diff,
+    tiles,
+    nations,
+    log: [],
+    buff: null,
+    over: false,
+    overInfo: null,
+    stats: { battles: 0, wins: 0, tilesConquered: 0, troopsLost: 0 },
+    goal: map.goal,
+    startedAt: Date.now()
+  };
+  ui.selected = tiles.find(t => t.nationId === firstHuman && t.isCapital).id;
+  ui.mode = null;
+  ui.source = null;
+  ui.pending = null;
+  ui.endShown = false;
+  ui.prevRes = null;
+  if (humanIds.length > 1) {
+    log(`<b>${humanIds.length} 位君主</b>同席而坐，${map.name}之上烽火初燃`, 'turn');
+    log(`<b>${humanLabel(firstHuman)} · ${player().name}</b> 率先执棋。${humanIds.length < 6 ? `其余 ${6 - humanIds.length} 国由 AI 执掌。` : '六国皆由玩家执掌，天下再无旁观者。'}`, 'sys');
+  } else {
+    log(`<b>${player().name}</b> 立国于${map.name}，${season()}日初升，天下侧目`, 'turn');
+    log('点击地图上的城池查看详情；每回合有 4 点行动点。', 'sys');
+  }
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    if (!state || state.over || !['player', 'handoff'].includes(state.phase)) return;
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ version: VERSION, state }));
+      saveExists = true;
+    } catch (e) { /* 存储不可用时静默 */ }
+  }, 180);
+}
+
+function loadSave() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data || ![1, 2, VERSION].includes(data.version) || !data.state) return false;
+    const s = data.state;
+    if (!s.tiles || s.tiles.length < 20 || s.tiles.length > 120 || !s.nations || s.nations.length !== 6) return false;
+    migrateState(s);
+    if (!s.nations.some(n => n.isHuman)) return false;
+    state = s;
+    state.phase = 'player';
+    state.over = false;
+    state.overInfo = null;
+    const alive = aliveHumanIndices();
+    const idx = alive.includes(state.activeIndex) ? state.activeIndex : (alive[0] ?? 0);
+    state.activeIndex = idx;
+    state.playerId = state.humanIds[idx];
+    state.nations.forEach(n => { n.isPlayer = n.id === state.playerId; });
+    ui.mapId = mapDef(state.mapId).id;
+    ui.selected = state.tiles.find(t => t.nationId === state.playerId && t.isCapital)?.id || state.tiles.find(t => t.nationId === state.playerId)?.id;
+    ui.mode = null;
+    ui.source = null;
+    ui.pending = null;
+    ui.endShown = false;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function migrateState(s) {
+  s.mapId = mapDef(s.mapId).id;
+  s.goal = Number(s.goal) || mapDef(s.mapId).goal;
+  if (!Array.isArray(s.humanIds) || !s.humanIds.length) s.humanIds = [s.playerId];
+  s.humanIds = [...new Set(s.humanIds)].filter(id => s.nations.some(n => n.id === id)).slice(0, MAX_PLAYERS);
+  if (!s.humanIds.length) s.humanIds = [s.playerId];
+  if (!s.humanIds.includes(s.playerId)) s.playerId = s.humanIds[0];
+  s.activeIndex = clamp(Number(s.activeIndex) || 0, 0, s.humanIds.length - 1);
+  s.multiplayer = s.humanIds.length > 1;
+  s.stats = s.stats || { battles: 0, wins: 0, tilesConquered: 0, troopsLost: 0 };
+  for (const n of s.nations) {
+    if (n.isHuman === undefined) n.isHuman = !!n.isPlayer || s.humanIds.includes(n.id);
+    if (s.humanIds.includes(n.id)) n.isHuman = true;
+    n.isPlayer = n.id === s.humanIds[s.activeIndex];
+    n.stats = { battles: 0, wins: 0, tilesConquered: 0, troopsLost: 0, cleanCaptures: 0, capitalsTaken: 0, ...(n.stats || {}) };
+    const hadGenerals = Array.isArray(n.generals);
+    n.generals = hadGenerals ? n.generals.filter(id => generalById(id)) : [];
+    if (!hadGenerals && !n.eliminated && STARTING_GENERALS[n.id]) n.generals = [STARTING_GENERALS[n.id]];
+    n.buff = n.buff || null;
+    if (!n.relations || typeof n.relations !== 'object') n.relations = {};
+    if (!n.allies || typeof n.allies !== 'object') n.allies = {};
+    if (!n.isHuman) {
+      for (const h of s.humanIds) {
+        if (n.relations[h] === undefined) n.relations[h] = typeof n.relation === 'number' ? n.relation : 55;
+        if (n.allies[h] === undefined) n.allies[h] = n.allyUntil || 0;
+      }
+    }
+  }
+  if (s.buff) {
+    const active = s.nations.find(n => n.id === s.playerId);
+    if (active && !active.buff) active.buff = s.buff;
+    s.buff = null;
+  }
+}
+
+/* ==================== 日 志 / 音 效 ==================== */
+function log(text, type = 'sys', nation = null) {
+  if (!state) return;
+  state.log.push({ turn: state.turn, text, type, nationId: nation ? nation.id : null });
+  if (state.log.length > 140) state.log.splice(0, state.log.length - 140);
+}
+
+function loadPrefs() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+    prefs = { ...prefs, ...p };
+  } catch (e) { /* ignore */ }
+  ui.selectedNation = NATION_DEFS.some(n => n.id === prefs.nation) ? prefs.nation : 'chixiao';
+  ui.difficulty = DIFFICULTY[prefs.difficulty] ? prefs.difficulty : 'normal';
+  ui.setupMode = prefs.setupMode === 'multi' ? 'multi' : 'solo';
+  ui.mapId = mapDef(prefs.mapId).id;
+  ui.playerCount = clamp(Number(prefs.playerCount) || 2, 2, MAX_PLAYERS);
+  const valid = Array.isArray(prefs.multiNations) ? prefs.multiNations.filter(id => NATION_DEFS.some(d => d.id === id)) : [];
+  ui.multiNations = [...new Set(valid)];
+  for (const d of NATION_DEFS) {
+    if (ui.multiNations.length >= MAX_PLAYERS) break;
+    if (!ui.multiNations.includes(d.id)) ui.multiNations.push(d.id);
+  }
+  ui.multiNations = ui.multiNations.slice(0, MAX_PLAYERS);
+}
+
+function loadAchievements() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(ACH_KEY) || '[]');
+    achievements = new Set(Array.isArray(arr) ? arr.filter(id => ACHIEVEMENTS.some(a => a.id === id)) : []);
+  } catch (e) { achievements = new Set(); }
+}
+function saveAchievements() {
+  try { localStorage.setItem(ACH_KEY, JSON.stringify([...achievements])); } catch (e) { /* ignore */ }
+}
+function unlockAchievement(id) {
+  const a = ACHIEVEMENTS.find(x => x.id === id);
+  if (!a || achievements.has(id)) return;
+  achievements.add(id);
+  saveAchievements();
+  toast(`功业达成 · <b>${a.name}</b><br><span style="font-size:10px;color:#9d9480">${a.desc}</span>`, 'good');
+  sfx('achievement');
+}
+function checkAchievements() {
+  if (!state || !state.humanIds) return;
+  for (const a of ACHIEVEMENTS) {
+    if (achievements.has(a.id)) continue;
+    try {
+      if (a.test(state)) unlockAchievement(a.id);
+    } catch (e) { /* ignore */ }
+  }
+}
+function savePrefs() {
+  prefs.setupMode = ui.setupMode;
+  prefs.playerCount = ui.playerCount;
+  prefs.multiNations = ui.multiNations;
+  prefs.mapId = ui.mapId;
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) { /* ignore */ }
+}
+
+function ensureMultiNations() {
+  const valid = (ui.multiNations || []).filter(id => NATION_DEFS.some(d => d.id === id));
+  ui.multiNations = [...new Set(valid)];
+  for (const d of NATION_DEFS) {
+    if (ui.multiNations.length >= MAX_PLAYERS) break;
+    if (!ui.multiNations.includes(d.id)) ui.multiNations.push(d.id);
+  }
+  ui.multiNations = ui.multiNations.slice(0, MAX_PLAYERS);
+}
+
+function assignMultiNation(playerIdx, nationId) {
+  ensureMultiNations();
+  const list = ui.multiNations.slice();
+  const old = list[playerIdx];
+  const other = list.indexOf(nationId);
+  if (other >= 0 && other !== playerIdx) list[other] = old;
+  list[playerIdx] = nationId;
+  ui.multiNations = list;
+  savePrefs();
+  renderStart();
+}
+
+function tone(freq, dur, type = 'sine', vol = 0.04, delay = 0, slideTo = null) {
+  if (!audioCtx) return;
+  const t0 = audioCtx.currentTime + delay;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t0);
+  if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(t0);
+  osc.stop(t0 + dur + 0.02);
+}
+function sfx(kind) {
+  if (!prefs.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    switch (kind) {
+      case 'click': tone(660, 0.05, 'triangle', 0.025); break;
+      case 'coin': tone(880, 0.07, 'sine', 0.035); tone(1320, 0.08, 'sine', 0.025, 0.05); break;
+      case 'build': tone(330, 0.09, 'triangle', 0.04); tone(440, 0.12, 'triangle', 0.03, 0.07); break;
+      case 'war':
+        tone(180, 0.22, 'sawtooth', 0.05, 0, 70);
+        tone(90, 0.3, 'square', 0.035, 0.04, 45);
+        break;
+      case 'win':
+        tone(523, 0.12, 'triangle', 0.04); tone(659, 0.12, 'triangle', 0.04, 0.1); tone(784, 0.24, 'triangle', 0.045, 0.2);
+        break;
+      case 'lose':
+        tone(330, 0.18, 'sawtooth', 0.035, 0, 220); tone(196, 0.35, 'sawtooth', 0.04, 0.12, 130);
+        break;
+      case 'turn':
+        tone(392, 0.1, 'sine', 0.03); tone(523, 0.16, 'sine', 0.03, 0.1);
+        break;
+      case 'victory':
+        [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.3, 'triangle', 0.045, i * 0.13));
+        break;
+      case 'event': tone(740, 0.1, 'sine', 0.03); tone(880, 0.14, 'sine', 0.025, 0.08); break;
+      case 'achievement':
+        tone(659, 0.12, 'triangle', 0.04);
+        tone(880, 0.12, 'triangle', 0.04, 0.11);
+        tone(1175, 0.28, 'triangle', 0.045, 0.22);
+        break;
+      default: tone(600, 0.05, 'triangle', 0.02);
+    }
+  } catch (e) { /* 音频不可用 */ }
+}
+
+/* ==================== 渲 染 ==================== */
+function render() {
+  if (!state) return;
+  renderTopbar();
+  renderNationCard();
+  renderProvinceCard();
+  renderMap();
+  renderLegend();
+  const mapSub = $('#mapSub');
+  if (mapSub) mapSub.textContent = `${mapDef(state.mapId).name} · 山河待主`;
+  renderLog();
+  renderHint();
+  checkAchievements();
+}
+
+function flashClass(key, value) {
+  const prev = ui.prevRes;
+  if (!prev || prev[key] === undefined || prev[key] === value) return '';
+  return value > prev[key] ? 'flash-up' : 'flash-down';
+}
+
+function renderTopbar() {
+  const p = player();
+  if (!p) return;
+  const inc = incomeOf(p);
+  const up = upkeepOf(p);
+  const netFood = inc.food - up;
+  const allies = activeAllies().length;
+  const sm = seasonMod();
+  const goldFlash = flashClass('gold', p.gold);
+  const foodFlash = flashClass('food', p.food);
+  const mpFlash = flashClass('manpower', p.manpower);
+
+  $('#topbar').innerHTML = `
+    <div class="brand">
+      <div class="seal">烽</div>
+      <div>
+        <div class="brand-title">列国烽火</div>
+        <div class="brand-sub">六国争雄 · 回合制战略</div>
+      </div>
+    </div>
+    <div class="turnbox" title="${season()}季效果：${sm.short}">
+      <span class="turn-k">第 ${state.turn} 回合</span>
+      <span class="turn-season">${season()} · ${p.name}${state.multiplayer ? ` · ${humanLabel(p.id)}` : ''} · ${sm.short}</span>
+    </div>
+    <div class="resources">
+      <div class="res" title="金币：募兵、屯田、兴市、筑城、外交都离不开它">
+        <div class="res-ico gold">金</div>
+        <div class="res-body">
+          <span class="res-val ${goldFlash}">${fmt(p.gold)}</span>
+          <span class="res-sub up">+${fmt(inc.gold)}/回合</span>
+        </div>
+      </div>
+      <div class="res" title="粮草：供养军队。每名士兵每回合消耗 0.03 粮草">
+        <div class="res-ico food">粮</div>
+        <div class="res-body">
+          <span class="res-val ${foodFlash}">${fmt(p.food)}</span>
+          <span class="res-sub ${netFood >= 0 ? 'up' : 'down'}">${netFood >= 0 ? '+' : ''}${fmt(netFood)}/回合</span>
+        </div>
+      </div>
+      <div class="res" title="兵源：招募士兵的根本，由各城人口持续补充">
+        <div class="res-ico army">兵</div>
+        <div class="res-body">
+          <span class="res-val ${mpFlash}">${fmt(p.manpower)}</span>
+          <span class="res-sub up">+${fmt(inc.manpower)}/回合</span>
+        </div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" data-action="generals" title="招贤馆：延揽天下名将">招贤${availableGenerals().length ? `<span class="badge">${availableGenerals().length}</span>` : ''}</button>
+      <button class="icon-btn" data-action="diplomacy" title="合纵连横">外交${allies ? `<span class="badge">${allies}</span>` : ''}</button>
+      <button class="icon-btn" data-action="help" title="玩法说明">玩法</button>
+      <button class="icon-btn" data-action="toggle-sound" title="开关音效">${prefs.sound ? '音效 ✓' : '静音'}</button>
+      <button class="icon-btn" data-action="menu" title="菜单">菜单</button>
+    </div>
+  `;
+  ui.prevRes = { gold: p.gold, food: p.food, manpower: p.manpower };
+}
+
+function renderNationCard() {
+  const p = player();
+  const own = countTiles(p.id);
+  const troops = nationTroops(p.id);
+  const allies = activeAllies().length;
+  const goal = state.goal || GOAL;
+  const pct = clamp(own / goal * 100, 0, 100);
+  let pips = '';
+  for (let i = 0; i < AP_MAX; i++) pips += `<i class="pip ${i < state.ap ? 'on' : ''}"></i>`;
+  const phaseBusy = state.phase !== 'player' || state.over;
+  const endLabel = state.over ? '天下已定' : state.phase === 'handoff' ? '交接兵符' : (phaseBusy ? '列国行动中' : '结束回合');
+
+  $('#nationCard').innerHTML = `
+    <div class="nc-top">
+      <span class="flag" style="--c:${p.color}"></span>
+      <span class="nc-name">${p.name}</span>
+      <span class="nc-trait">${p.trait} · ${p.traitDesc}</span>
+      <span class="nc-turn">${state.multiplayer ? humanLabel(p.id) + ' · ' : ''}${season()}日 · 第 ${state.turn} 回合</span>
+    </div>
+    <div class="nc-mid">
+      <div class="ap-block">
+        <span class="ap-label">行动点 ${state.ap}/${AP_MAX}</span>
+        <div class="pips">${pips}</div>
+      </div>
+      <div class="goal" title="占领 ${goal} 座城池即可成就霸业"><span>天下</span><b>${own}</b><span class="slash">/</span><span>${goal}</span></div>
+      <button class="end-turn" data-action="end-turn" ${phaseBusy ? 'disabled' : ''}>${endLabel}</button>
+    </div>
+    <div class="nc-bot">
+      <span>疆域 <b>${own}</b> 城</span>
+      <span>总兵力 <b>${fmt(troops)}</b></span>
+      <span>盟约 <b>${allies}</b></span>
+      <span>名将 <b>${(p.generals || []).filter(id => generalById(id)).length}</b></span>
+      <span style="margin-left:auto;color:#8d8168">${Math.round(pct)}% 霸业</span>
+    </div>
+  `;
+}
+
+function devDots(level) {
+  let s = '';
+  for (let i = 0; i < BUILD_MAX; i++) s += `<i class="${i < level ? 'on' : ''}"></i>`;
+  return s;
+}
+
+function renderProvinceCard() {
+  const host = $('#provinceCard');
+  const t = tile(ui.selected);
+  if (!t) {
+    host.innerHTML = `<div class="empty-province">点击地图上的城池<br>查看城池详情与可用行动</div>`;
+    return;
+  }
+  if (t.impassable) {
+    host.innerHTML = `
+      <div class="pc-head">
+        <div>
+          <h3>长 河</h3>
+          <div class="pc-sub"><span class="owner-dot" style="--c:#6fa3bd"></span>水域 · 不可通行</div>
+        </div>
+      </div>
+      <div class="empty-province" style="padding:14px 6px 6px">
+        大河天险，舟楫难渡。<br>唯有三处渡口可以过河，得渡口者得南北。
+      </div>`;
+    return;
+  }
+  const owner = t.nationId ? nationById(t.nationId) : null;
+  const own = isPlayerTile(t);
+  const col = owner ? owner.color : '#8b93a3';
+  const terr = TERRAIN[t.terrain];
+  const capTag = t.terrain === 'royal' ? '<span class="pc-tag cap">王城</span>' : (t.isCapital ? '<span class="pc-tag cap">都城</span>' : '');
+  const def = defenseOf(t);
+  const canAct = state.phase === 'player' && !state.over;
+
+  let head = `
+    <div class="pc-head">
+      <div>
+        <h3>${esc(t.name)} ${t.isCapital ? '<span class="tstar" style="color:#e9c97e;font-size:13px">★</span>' : ''}</h3>
+        <div class="pc-sub"><span class="owner-dot" style="--c:${col}"></span>${owner ? owner.name : '中立势力'} · ${terr.name} ${capTag}</div>
+      </div>
+      <div class="pc-def"><span>守军战力</span><b>${fmt(def)}</b></div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><span>守军</span><b>${fmt(t.troops)}</b></div>
+      <div class="stat"><span>人口</span><b>${t.pop}<small>万</small></b></div>
+      <div class="stat"><span>本城产出</span><b style="font-size:12px">金${tileGold(t)} 粮${tileFood(t)}</b></div>
+    </div>
+    <div class="dev-row">
+      <span>城防 <span class="dev-dots">${devDots(t.fort)}</span></span>
+      <span>农田 <span class="dev-dots">${devDots(t.farm)}</span></span>
+      <span>市集 <span class="dev-dots">${devDots(t.market)}</span></span>
+    </div>
+    <div class="yield-row">每回合：<b>金 +${tileGold(t)}</b><b>粮 +${tileFood(t)}</b><b>兵源 +${tileManpower(t)}</b></div>
+  `;
+
+  if (ui.mode === 'attack' || ui.mode === 'move') {
+    const isAtk = ui.mode === 'attack';
+    head += `
+      <div class="targeting-box">
+        <p>${isAtk ? '请选择相邻的敌方城池出征' : '请选择相邻的我方城池调兵'}</p>
+        <button class="btn" data-action="cancel-mode">取消行动 <span class="help-kbd">Esc</span></button>
+      </div>`;
+  } else if (own) {
+    const p = player();
+    const canRecruit = canAct && state.ap >= 1 && p.gold >= RECRUIT_GOLD * 50 && p.manpower >= 50;
+    const enemyNeighbors = neighbors(t).filter(n => n.nationId !== p.id).length;
+    const friendNeighbors = neighbors(t).filter(n => n.nationId === p.id).length;
+    const canAttack = canAct && state.ap >= 1 && t.troops >= 50 && enemyNeighbors > 0;
+    const canMove = canAct && t.troops >= 1 && friendNeighbors > 0;
+    const bFarm = state.ap >= 1 && p.gold >= BUILD_COST.farm && t.farm < BUILD_MAX;
+    const bMarket = state.ap >= 1 && p.gold >= BUILD_COST.market && t.market < BUILD_MAX;
+    const bFort = state.ap >= 1 && p.gold >= BUILD_COST.fort && t.fort < BUILD_MAX;
+    head += `
+      <div class="actions">
+        <button class="act" data-action="recruit" ${canRecruit ? '' : 'disabled'} title="${canRecruit ? '花费金币与兵源，在本地征募新兵' : '行动点、金币或兵源不足'}">
+          <span class="ico">募</span><span class="lbl">募兵</span><span class="cost">2金+1兵源/人</span>
+        </button>
+        <button class="act" data-action="build" data-kind="farm" ${bFarm ? '' : 'disabled'} title="提升农田等级：粮草产出 +7">
+          <span class="ico">田</span><span class="lbl">屯田</span><span class="cost">${t.farm >= BUILD_MAX ? '已满级' : BUILD_COST.farm + '金'}</span>
+        </button>
+        <button class="act" data-action="build" data-kind="market" ${bMarket ? '' : 'disabled'} title="提升市集等级：金币产出 +10">
+          <span class="ico">市</span><span class="lbl">兴市</span><span class="cost">${t.market >= BUILD_MAX ? '已满级' : BUILD_COST.market + '金'}</span>
+        </button>
+        <button class="act" data-action="build" data-kind="fort" ${bFort ? '' : 'disabled'} title="提升城防等级：守军战力 +12%">
+          <span class="ico">城</span><span class="lbl">筑城</span><span class="cost">${t.fort >= BUILD_MAX ? '已满级' : BUILD_COST.fort + '金'}</span>
+        </button>
+        <button class="act primary-act" data-action="attack" ${canAttack ? '' : 'disabled'} title="${enemyNeighbors ? '选择相邻的敌方城池，投入兵力出征' : '没有相邻的敌方城池'}">
+          <span class="ico">戈</span><span class="lbl">出征</span><span class="cost">1 行动点</span>
+        </button>
+        <button class="act" data-action="move" ${canMove ? '' : 'disabled'} title="将守军调往相邻的我方城池，不消耗行动点">
+          <span class="ico">调</span><span class="lbl">调兵</span><span class="cost">免费</span>
+        </button>
+      </div>
+      ${t.troops < 50 && enemyNeighbors ? '<div class="pc-actions-note">守军不足 50，无法出征。先募兵或调兵。</div>' : ''}
+    `;
+  } else {
+    head += `<div class="pc-actions-note">${t.nationId === null
+      ? (t.terrain === 'royal' ? '王城乃兵家必争之地，守备森严。' : '中立城池，守备森严，可出兵夺取。')
+      : '异国城池，只可窥探，不可内政。'}</div>`;
+  }
+
+  host.innerHTML = head;
+}
+
+function tileMotif(t) {
+  const c = 'rgba(255,255,255,.5)';
+  switch (t.terrain) {
+    case 'mountain':
+      return `<path class="motif" d="M-15,-25 L0,-41 L15,-25" fill="none" stroke="${c}" stroke-width="1.2"/>
+              <path class="motif" d="M-5,-32 L0,-39 L5,-32" fill="none" stroke="${c}" stroke-width="1"/>`;
+    case 'forest':
+      return `<path class="motif" d="M-14,-25 L-8,-38 L-2,-25 Z" fill="none" stroke="${c}" stroke-width="1.1"/>
+              <path class="motif" d="M2,-25 L8,-40 L14,-25 Z" fill="none" stroke="${c}" stroke-width="1.1"/>`;
+    case 'hill':
+      return `<path class="motif" d="M-17,-26 Q-9,-37 -1,-26" fill="none" stroke="${c}" stroke-width="1.1"/>
+              <path class="motif" d="M0,-26 Q8,-39 17,-26" fill="none" stroke="${c}" stroke-width="1.1"/>`;
+    case 'capital':
+      return `<path class="motif" d="M-13,-26 L-13,-34 L-9,-34 L-9,-37 L-4,-37 L-4,-34 L0,-34 L0,-37 L4,-37 L4,-34 L9,-34 L9,-37 L13,-37 L13,-26 Z" fill="none" stroke="${c}" stroke-width="1.1"/>`;
+    case 'royal':
+      return `<path class="motif" d="M-13,-26 L-15,-39 L-5,-33 L0,-41 L5,-33 L15,-39 L13,-26 Z" fill="none" stroke="rgba(240,210,150,.75)" stroke-width="1.2"/>`;
+    default:
+      return `<path class="motif" d="M-15,-33 Q-10,-36 -5,-33 T5,-33 T15,-33" fill="none" stroke="${c}" stroke-width="1.1"/>
+              <path class="motif" d="M-11,-27 Q-6,-30 -1,-27 T9,-27" fill="none" stroke="${c}" stroke-width="1" opacity=".7"/>`;
+  }
+}
+
+function renderMap() {
+  const tiles = state.tiles;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const t of tiles) {
+    minX = Math.min(minX, t.x - HEX_SIZE);
+    maxX = Math.max(maxX, t.x + HEX_SIZE);
+    minY = Math.min(minY, t.y - HEX_H / 2);
+    maxY = Math.max(maxY, t.y + HEX_H / 2);
+  }
+  const pad = 20;
+  const vb = `${(minX - pad).toFixed(1)} ${(minY - pad).toFixed(1)} ${(maxX - minX + pad * 2).toFixed(1)} ${(maxY - minY + pad * 2).toFixed(1)}`;
+
+  let targets = new Set();
+  let source = null;
+  if (ui.mode && ui.source) {
+    source = ui.source;
+    const src = tile(source);
+    if (src) {
+      for (const n of neighbors(src)) {
+        if (ui.mode === 'attack' && n.nationId !== state.playerId) targets.add(n.id);
+        if (ui.mode === 'move' && n.nationId === state.playerId) targets.add(n.id);
+      }
+    }
+  }
+
+  let body = '';
+  for (const t of tiles) {
+    if (t.impassable) {
+      body += `
+        <g class="hex water" aria-hidden="true">
+          <polygon class="face" points="${HEX_POINTS}" transform="translate(${t.x.toFixed(1)},${t.y.toFixed(1)})"
+            fill="#4d86a4" fill-opacity=".14" stroke="#6fa3bd" stroke-opacity=".28" stroke-width="1"/>
+          <g transform="translate(${t.x.toFixed(1)},${t.y.toFixed(1)})" opacity=".5">
+            <path d="M-22,-8 Q-12,-14 -2,-8 T18,-8" fill="none" stroke="#8fc2d8" stroke-width="1.1"/>
+            <path d="M-17,4 Q-7,-2 3,4 T23,4" fill="none" stroke="#8fc2d8" stroke-width="1" opacity=".7"/>
+            <text x="0" y="28" text-anchor="middle" fill="#9fc4d6" font-size="9" letter-spacing="2" opacity=".65">水</text>
+          </g>
+        </g>`;
+      continue;
+    }
+    const owner = t.nationId ? nationById(t.nationId) : null;
+    const col = owner ? owner.color : '#8b93a3';
+    const isTarget = targets.has(t.id);
+    const isSource = source === t.id;
+    const dim = ui.mode && !isTarget && !isSource;
+    const cls = [
+      'hex',
+      t.isCapital ? 'cap' : '',
+      t.terrain === 'royal' ? 'royal' : '',
+      !t.nationId ? 'neutral' : '',
+      t.id === ui.selected && !ui.mode ? 'selected' : '',
+      isSource ? 'selected' : '',
+      isTarget && ui.mode === 'attack' ? 'target-atk' : '',
+      isTarget && ui.mode === 'move' ? 'target-move' : '',
+      dim ? 'dim' : ''
+    ].filter(Boolean).join(' ');
+    const fillOp = t.nationId ? 0.24 : (t.terrain === 'royal' ? 0.12 : 0.16);
+    const label = `<title>${esc(t.name)} · ${owner ? owner.name : '中立'} · ${TERRAIN[t.terrain].name} · 守军 ${fmt(t.troops)} · 城防 ${t.fort}</title>`;
+    const nameClass = t.isCapital || t.terrain === 'royal' ? 'tname cap' : 'tname';
+    body += `
+      <g class="${cls}" data-action="tile" data-tile="${t.id}" style="--c:${col}" role="button" aria-label="${esc(t.name)}">
+        ${label}
+        <polygon class="face" points="${HEX_POINTS}" transform="translate(${t.x.toFixed(1)},${t.y.toFixed(1)})"
+          fill="${col}" fill-opacity="${fillOp}" stroke="${col}" stroke-opacity="${t.nationId ? .55 : .3}" stroke-width="1.25"/>
+        <g transform="translate(${t.x.toFixed(1)},${t.y.toFixed(1)})">
+          ${tileMotif(t)}
+          <text class="${nameClass}" x="0" y="2" text-anchor="middle">${esc(t.name)}</text>
+          <text class="ttroop" x="0" y="23" text-anchor="middle">兵 ${fmt(t.troops)}</text>
+          ${t.isCapital ? `<text class="tstar" x="${HEX_SIZE * 0.58}" y="${-HEX_H * 0.3}" text-anchor="middle">★</text>` : ''}
+        </g>
+      </g>`;
+  }
+
+  $('#mapHost').innerHTML = `
+    <svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="mapBg" cx="50%" cy="46%" r="62%">
+          <stop offset="0%" stop-color="#1d2a3b"/>
+          <stop offset="58%" stop-color="#101823"/>
+          <stop offset="100%" stop-color="#080c12"/>
+        </radialGradient>
+        <radialGradient id="mapWarm" cx="72%" cy="78%" r="48%">
+          <stop offset="0%" stop-color="rgba(120,86,45,.18)"/>
+          <stop offset="100%" stop-color="rgba(120,86,45,0)"/>
+        </radialGradient>
+        <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+          <path d="M26 0H0V26" fill="none" stroke="rgba(255,255,255,.028)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect x="${minX - pad}" y="${minY - pad}" width="${maxX - minX + pad * 2}" height="${maxY - minY + pad * 2}" fill="url(#mapBg)"/>
+      <rect x="${minX - pad}" y="${minY - pad}" width="${maxX - minX + pad * 2}" height="${maxY - minY + pad * 2}" fill="url(#grid)"/>
+      <rect x="${minX - pad}" y="${minY - pad}" width="${maxX - minX + pad * 2}" height="${maxY - minY + pad * 2}" fill="url(#mapWarm)"/>
+      ${body}
+    </svg>`;
+}
+
+function renderLegend() {
+  let html = '';
+  for (const n of state.nations) {
+    const c = countTiles(n.id);
+    const idx = humanIndex(n.id);
+    html += `<span class="lg ${n.isPlayer ? 'me' : ''} ${n.isHuman ? 'human' : ''}" style="--c:${n.color};${n.eliminated ? 'opacity:.35;text-decoration:line-through' : ''}">
+      <i></i>${n.name}<b>${c}</b>${n.isHuman ? `<span class="pbadge">${state.multiplayer ? 'P' + (idx + 1) : '我'}</span>` : ''}
+    </span>`;
+  }
+  html += `<span class="lg" style="--c:#8b93a3"><i></i>中立<b>${state.tiles.filter(t => !t.nationId && !t.impassable).length}</b></span>`;
+  $('#mapLegend').innerHTML = html;
+}
+
+function renderHint() {
+  const el = $('#mapHint');
+  if (ui.mode === 'attack' && ui.source) {
+    const s = tile(ui.source);
+    el.className = 'map-hint targeting';
+    el.innerHTML = `出征 · 选择与「${esc(s ? s.name : '')}」相邻的敌方城池<span class="esc">Esc 取消</span>`;
+  } else if (ui.mode === 'move' && ui.source) {
+    const s = tile(ui.source);
+    el.className = 'map-hint targeting';
+    el.innerHTML = `调兵 · 选择与「${esc(s ? s.name : '')}」相邻的我方城池<span class="esc">Esc 取消</span>`;
+  } else {
+    el.className = 'map-hint';
+    el.innerHTML = `${state.multiplayer ? humanLabel(state.playerId) + ' · ' : ''}点击城池查看详情 · 选择我军城池进行内政与出征 · 目标：坐拥 ${state.goal || GOAL} 城`;
+  }
+}
+
+function renderLog() {
+  const box = $('#log');
+  if (!state) return;
+  const items = state.log.slice(-90);
+  box.innerHTML = items.map(e => {
+    const col = e.nationId ? nationColor(e.nationId) : '#7c8494';
+    if (e.type === 'turn') {
+      return `<div class="log-item turn"><span class="log-t">T${e.turn}</span><span>${e.text}</span></div>`;
+    }
+    return `<div class="log-item ${e.type}"><span class="log-t">T${e.turn}</span><span class="log-dot" style="--c:${col}"></span><span>${e.text}</span></div>`;
+  }).join('');
+  $('#logTurn').textContent = `第 ${state.turn} 回合 · ${season()}`;
+  box.scrollTop = box.scrollHeight;
+}
+
+/* ==================== 弹 窗 ==================== */
+function openModal(opts) {
+  const { title = '', subtitle = '', body = '', footer = '', wide = false, closable = true } = opts;
+  ui.modalOpen = true;
+  ui.modalClosable = closable;
+  const root = $('#modalRoot');
+  root.classList.add('open');
+  root.innerHTML = `
+    <div class="modal-mask" data-action="mask-close">
+      <div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true">
+        ${closable ? '<button class="close-x" data-action="close-modal" aria-label="关闭">×</button>' : ''}
+        <div class="modal-head">
+          <h3>${title}</h3>
+          ${subtitle ? `<p>${subtitle}</p>` : ''}
+        </div>
+        <div class="modal-body">${body}</div>
+        ${footer ? `<div class="modal-foot">${footer}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+function closeModal() {
+  const root = $('#modalRoot');
+  root.classList.remove('open');
+  root.innerHTML = '';
+  ui.modalOpen = false;
+  const resolve = ui.modalResolve;
+  ui.modalResolve = null;
+  if (resolve) resolve();
+}
+
+function toast(msg, type = '') {
+  const root = $('#toastRoot');
+  while (root.children.length >= 3) root.firstElementChild.remove();
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.innerHTML = msg;
+  root.appendChild(el);
+  setTimeout(() => el.remove(), 2800);
+}
+
+function maybeShowEnd() {
+  if (!state || !state.overInfo || ui.endShown) return;
+  ui.endShown = true;
+  const info = state.overInfo;
+  const p = player();
+  const winner = info.winnerId ? nationById(info.winnerId) : null;
+  const subject = winner || p;
+  const stats = subject.stats || state.stats;
+  const idx = humanIndex(subject.id);
+  const isWin = info.type === 'victory';
+  sfx(isWin ? 'victory' : 'lose');
+  const body = `
+    <div class="endcard">
+      <div class="end-seal">${isWin ? '霸' : '殇'}</div>
+      <div class="end-title">${info.title}</div>
+      <p class="end-sub">${info.sub}</p>
+      <div class="end-stats">
+        <div class="end-stat"><span>历经回合</span><b>${state.turn}</b></div>
+        <div class="end-stat"><span>疆域城池</span><b>${countTiles(subject.id)}</b></div>
+        <div class="end-stat"><span>会战次数</span><b>${stats.battles}</b></div>
+        <div class="end-stat"><span>胜场</span><b>${stats.wins}</b></div>
+        <div class="end-stat"><span>夺取城池</span><b>${stats.tilesConquered}</b></div>
+        <div class="end-stat"><span>阵亡将士</span><b>${fmt(stats.troopsLost)}</b></div>
+      </div>
+      <div class="end-quote">${isWin ? '「普天之下，莫非王土；率土之滨，莫非王臣。」' : '「出师未捷身先死，长使英雄泪满襟。」'}</div>
+    </div>`;
+  openModal({
+    title: isWin ? '一 统 山 河' : '山 河 破 碎',
+    subtitle: `${subject.name}${idx >= 0 && state.multiplayer ? ` · 玩家${idx + 1}` : ''} · ${season()}日 · 第 ${state.turn} 回合`,
+    body,
+    footer: `<button class="btn ghost" data-action="back-title">返回标题</button><button class="btn primary" data-action="restart">再战一局</button>`,
+    wide: true,
+    closable: false
+  });
+}
+
+function showBattleReport(rep) {
+  return new Promise(resolve => {
+    ui.modalResolve = resolve;
+    const win = rep.win;
+    const humanWon = (win && rep.attackerIsHuman) || (!win && rep.defenderIsHuman);
+    const bothHuman = rep.attackerIsHuman && rep.defenderIsHuman;
+    const title = bothHuman ? '战报 · 诸侯交锋' : (rep.attackerIsHuman ? '战报 · 出征' : '急报 · 敌军来袭');
+    let banner, bannerCls;
+    if (bothHuman) {
+      banner = `${win ? rep.atkName : rep.defName} 胜`;
+      bannerCls = humanWon ? 'win' : 'lose';
+    } else if (rep.attackerIsHuman) {
+      banner = win ? '大 捷' : '进 攻 受 挫';
+      bannerCls = win ? 'win' : 'lose';
+    } else {
+      banner = win ? '城 池 失 守' : '守 城 成 功';
+      bannerCls = win ? 'lose' : 'win';
+    }
+    const body = `
+      <div class="battle-sides">
+        <div class="bside">
+          <div class="flag" style="--c:${rep.attackerColor}"></div>
+          <div class="bname">${rep.srcName}</div>
+          <div class="btroop">${fmt(rep.sent)}</div>
+          <div class="bsmall">${rep.atkName} · 攻方</div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="bside">
+          <div class="flag" style="--c:${rep.defenderColor}"></div>
+          <div class="bname">${rep.dstName}</div>
+          <div class="btroop">${fmt(rep.defTroops)}</div>
+          <div class="bsmall">${rep.defName} · 守方 · ${rep.terrain}</div>
+        </div>
+      </div>
+      <div class="result-banner ${bannerCls}">${banner}</div>
+      <div class="report-rows">
+        <div class="report-row"><span>攻方战力</span><b>${fmt(rep.atkEff)}</b></div>
+        <div class="report-row"><span>守方战力（含城防加成）</span><b>${fmt(rep.defEff)}</b></div>
+        <div class="report-row"><span>攻方损失</span><b class="bad">${fmt(rep.atkLoss)}</b></div>
+        <div class="report-row"><span>守方损失</span><b class="good">${fmt(rep.defLoss)}</b></div>
+        ${win ? `<div class="report-row"><span>缴获金币</span><b class="good">+${fmt(rep.loot)}</b></div>` : ''}
+        ${win ? `<div class="report-row"><span>城池归属</span><b>${rep.atkName} 占有 ${rep.dstName}</b></div>` : ''}
+      </div>
+      <div class="report-note">${bothHuman
+        ? (win ? `${rep.dstName} 已归 ${rep.atkName} 所有。败者可整顿兵马，伺机夺回。` : `${rep.dstName} 守住了。双方各自整顿兵马。`)
+        : (rep.defenderIsHuman && win ? '城池已落入敌手。整顿兵马，伺机夺回。' : (rep.attackerIsHuman && win ? '守军尽数被歼，我军已入城布防。' : '双方鏖战一场，各有折损。'))}</div>
+      <div class="modal-foot" style="padding:16px 0 2px;background:none;border:0">
+        <button class="btn primary" data-action="battle-close">关闭战报</button>
+      </div>
+    `;
+    openModal({ title, subtitle: `${season()}日 · 第 ${state.turn} 回合`, body, wide: true, closable: false });
+    sfx(humanWon ? 'win' : 'lose');
+  });
+}
+
+function showHelp() {
+  const helpGoal = state ? (state.goal || GOAL) : mapDef(ui.mapId).goal;
+  openModal({
+    title: '玩法说明',
+    subtitle: '治国 · 用兵 · 纵横',
+    body: `
+      <div class="help-block">
+        <h4>一、胜负</h4>
+        <p>你执掌一国，目标是<b>占领 ${helpGoal} 座城池</b>，或消灭其余所有势力。若所有玩家均城池尽失，则天下易主。</p>
+      </div>
+      <div class="help-block">
+        <h4>二、多人同屏</h4>
+        <p>支持 <b>2–6 位玩家</b>在同一台设备上轮流执棋。轮到某人时会出现交接提示；每位玩家拥有独立的国库、军队与外交关系，可互相攻伐。结束回合后，兵符交给下一位玩家；全部玩家行动完毕，列国 AI 才会行动一轮。</p>
+      </div>
+      <div class="help-block">
+        <h4>三、资源</h4>
+        <p><b>金币</b>用于募兵、建设与外交；<b>粮草</b>供养军队，每名士兵每回合消耗 0.03 粮草，断粮会折损兵力；<b>兵源</b>是募兵的根本，由人口持续补充。</p>
+      </div>
+      <div class="help-block">
+        <h4>四、行动</h4>
+        <p>每回合有 <b>4 点行动点</b>。募兵、屯田、兴市、筑城、出征、招贤各耗 1 点；<b>调兵免费</b>，但只能在相邻的我方城池之间移动。行动点用完后可结束回合。</p>
+      </div>
+      <div class="help-block">
+        <h4>五、名将</h4>
+        <p>点击顶栏的<b>「招贤」</b>可延揽天下名将。名将提供全国性的进攻、守城、产出或减损加成，可与国家特性叠加。名将为天下共逐，<b>先聘先得</b>；部分名将开局便已追随列国。</p>
+      </div>
+      <div class="help-block">
+        <h4>六、天时与战斗</h4>
+        <p>四季各有影响：<b>春</b>粮 +10%、兵源 +5%；<b>夏</b>进攻 +8%、粮 -5%；<b>秋</b>金币 +15%、粮 +5%；<b>冬</b>守城 +10%、粮 -10%。战力还受兵力、国家特性、名将与事件影响，守方另享城防、地形、都城加成。出征前可在面板中看到预估胜算。</p>
+      </div>
+      <div class="help-block">
+        <h4>七、外交</h4>
+        <p>可花费金币<b>赠礼</b>提升关系；关系达到 55 且支付 450 金，可缔结<b>八年盟约</b>。盟友不会向你用兵，但背盟出征会令关系骤降。多人模式下，外交关系按玩家分别结算。</p>
+      </div>
+      <div class="help-block">
+        <h4>八、事件与功业</h4>
+        <p>每回合开始时可能触发<b>随机事件</b>，其中一些需要你作出抉择：开仓还是闭仓、增兵还是征发、重税还是互市。你的选择会改变资源、兵力与列国关系。<b>功业簿</b>会记录跨局成就，可在标题界面或菜单中查看。</p>
+      </div>
+      <div class="help-block">
+        <h4>九、小贴士</h4>
+        <p>· 开局可在标题界面选择<b>六合、长河、关山</b>三张战场，地形与目标城数各不相同。<br>· 山地、都城易守难攻，进攻前先算战力。<br>· 城池越多，收入越高；以战养战是扩张的正道。<br>· 王城与渡口富庶，但守军精锐，宜结盟后再图。<br>· 名将加成是永久的，越早延揽越划算。<br>· 按 <span class="help-kbd">Esc</span> 可取消出征/调兵选择。进度会自动保存。</p>
+      </div>`,
+    footer: `<button class="btn primary" data-action="close-modal">明白了</button>`,
+    wide: true
+  });
+}
+
+function showMenu() {
+  openModal({
+    title: '暂 且 收 兵',
+    subtitle: '进度已自动保存',
+    body: `
+      <div class="help-block" style="margin-bottom:0">
+        <p>你可以回到标题界面稍作休整，或重开一局。当前山河形势会保留在本地存档中。</p>
+      </div>
+      <button class="menu-ach" data-action="achievements">功业簿 <span>已达成 ${achievements.size} / ${ACHIEVEMENTS.length}</span></button>`,
+    footer: `
+      <button class="btn" data-action="close-modal">继续征战</button>
+      <button class="btn" data-action="back-title">返回标题</button>
+      <button class="btn primary" data-action="restart">更换战场</button>`,
+    closable: true
+  });
+}
+
+function showAchievements() {
+  const cards = ACHIEVEMENTS.map(a => {
+    const on = achievements.has(a.id);
+    return `<div class="ach-card ${on ? 'on' : ''}">
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-body">
+        <div class="ach-name">${a.name}</div>
+        <div class="ach-desc">${a.desc}</div>
+      </div>
+      <span class="ach-state">${on ? '已达成' : '未达成'}</span>
+    </div>`;
+  }).join('');
+  openModal({
+    title: '功 业 簿',
+    subtitle: `已达成 ${achievements.size} / ${ACHIEVEMENTS.length} · 功业会永久保存`,
+    body: `<div class="ach-grid">${cards}</div>`,
+    footer: `<button class="btn primary" data-action="close-modal">关闭</button>`,
+    wide: true
+  });
+}
+
+function openGenerals() {
+  if (!state) return;
+  const p = player();
+  const owned = (p.generals || []).map(id => generalById(id)).filter(Boolean);
+  const avail = availableGenerals();
+  const can = canAct();
+  const chips = owned.length
+    ? owned.map(g => `<span class="gen-chip"><b>${g.name}</b> · ${g.title} · ${g.desc}</span>`).join('')
+    : '<span class="gen-chip">尚无门客</span>';
+  const cards = avail.map(g => {
+    const buyable = can && p.gold >= g.cost && state.ap >= 1;
+    return `
+      <div class="gen-card">
+        <div class="gen-icon">${g.name[0]}</div>
+        <div class="gen-body">
+          <div><span class="gen-name">${g.name}</span><span class="gen-sub">${g.title}</span></div>
+          <div class="gen-desc">${g.desc}</div>
+        </div>
+        <button class="btn primary" data-action="recruit-general" data-id="${g.id}" ${buyable ? '' : 'disabled'}>延揽 · ${g.cost}金</button>
+      </div>`;
+  }).join('');
+
+  openModal({
+    title: '招 贤 馆',
+    subtitle: `${state.multiplayer ? humanLabel(p.id) + ' · ' : ''}国库 ${fmt(p.gold)} 金 · 行动点 ${state.ap}/${AP_MAX}`,
+    body: `
+      <div class="gen-current"><span class="gen-label">麾下名将</span>${chips}</div>
+      <div class="gen-list">${cards || '<div class="gen-empty">天下名将已尽入列国。<br>待他国灭亡，或有遗珠。</div>'}</div>
+      <div class="gen-note">延揽名将消耗 <b>1 点行动点</b>。名将天下共逐，先聘先得；其加成对全国军队、产出与战损生效，可与国家特性叠加。</div>`,
+    footer: `<button class="btn primary" data-action="close-modal">关闭</button>`,
+    wide: true
+  });
+}
+
+function recruitGeneral(id) {
+  if (!canAct()) return;
+  const p = player();
+  const g = generalById(id);
+  if (!g) return;
+  if (!availableGenerals().some(x => x.id === id)) { toast('此将已被延揽', 'error'); return; }
+  if (state.ap < 1) { toast('行动点不足', 'error'); return; }
+  if (p.gold < g.cost) { toast('金币不足', 'error'); return; }
+  p.gold -= g.cost;
+  p.generals.push(g.id);
+  state.ap--;
+  log(`${state.multiplayer ? humanLabel(p.id) + ' ' : ''}延揽名将 <b>${g.name}</b>，${g.desc}`, 'dip');
+  sfx('build');
+  render();
+  scheduleSave();
+  openGenerals();
+  toast(`${g.name} 入仕，${g.desc}`, 'good');
+  checkAchievements();
+}
+
+function openDiplomacy() {
+  if (!state) return;
+  const p = player();
+  const rows = state.nations.filter(n => !n.isHuman).map(n => {
+    const rel = relOf(n, p.id);
+    const until = allyUntilOf(n, p.id);
+    const allied = until >= state.turn;
+    const left = allied ? until - state.turn + 1 : 0;
+    const status = n.eliminated ? '已灭亡' : allied ? `同盟 · ${left} 回合` : (rel <= 30 ? '敌对' : '中立');
+    const stCls = n.eliminated ? 'neutral' : allied ? 'ally' : (rel <= 30 ? 'hostile' : 'neutral');
+    const canGift = !n.eliminated && p.gold >= GIFT_COST;
+    const canAlly = !n.eliminated && !allied && p.gold >= ALLY_COST && state.ap >= 1 && rel >= 55;
+    return `
+      <div class="diplo-card">
+        <div class="diplo-top">
+          <span class="flag" style="--c:${n.color}"></span>
+          <span class="diplo-name">${n.name}</span>
+          <span style="font-size:9px;color:#7c8494">${n.trait} · ${n.traitDesc}</span>
+          <span class="diplo-status ${stCls}">${status}</span>
+        </div>
+        <div class="rel">
+          <span>关系</span>
+          <div class="rel-bar"><i style="width:${n.eliminated ? 0 : rel}%"></i></div>
+          <span style="font-family:var(--num);color:#c9bda3">${n.eliminated ? '—' : rel}</span>
+        </div>
+        <div class="diplo-meta">
+          <span>城池 <b>${countTiles(n.id)}</b></span>
+          <span>兵力 <b>${fmt(nationTroops(n.id))}</b></span>
+          <span>${allied ? `盟约剩余 <b>${left}</b> 回合` : (rel >= 55 ? '可缔结盟约' : '需关系 ≥ 55 方可结盟')}</span>
+        </div>
+        <div class="diplo-actions">
+          <button class="mini-btn" data-action="gift" data-nation="${n.id}" ${canGift ? '' : 'disabled'}>赠礼 · ${GIFT_COST}金 (+14关系)</button>
+          <button class="mini-btn" data-action="ally" data-nation="${n.id}" ${canAlly ? '' : 'disabled'}>${allied ? '盟约在身' : `结盟 · ${ALLY_COST}金`}</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  openModal({
+    title: '合 纵 连 横',
+    subtitle: `${state.multiplayer ? humanLabel(p.id) + ' · ' : ''}国库 ${fmt(p.gold)} 金 · 行动点 ${state.ap}/${AP_MAX} · 结盟需关系≥55`,
+    body: `<div class="diplo-list">${rows}</div>`,
+    footer: `<button class="btn primary" data-action="close-modal">关闭</button>`,
+    wide: true
+  });
+}
+
+function mapPreviewSvg(mapId) {
+  const tiles = buildWorld(mapId);
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const t of tiles) {
+    minX = Math.min(minX, t.x - HEX_SIZE);
+    maxX = Math.max(maxX, t.x + HEX_SIZE);
+    minY = Math.min(minY, t.y - HEX_H / 2);
+    maxY = Math.max(maxY, t.y + HEX_H / 2);
+  }
+  const pad = 6;
+  const vb = `${(minX - pad).toFixed(0)} ${(minY - pad).toFixed(0)} ${(maxX - minX + pad * 2).toFixed(0)} ${(maxY - minY + pad * 2).toFixed(0)}`;
+  let body = '';
+  for (const t of tiles) {
+    if (t.impassable) {
+      body += `<polygon points="${HEX_POINTS}" transform="translate(${t.x.toFixed(1)},${t.y.toFixed(1)})"
+        fill="#4d86a4" fill-opacity=".2" stroke="#6fa3bd" stroke-opacity=".3" stroke-width="1.2"/>`;
+      continue;
+    }
+    const def = NATION_DEFS.find(d => d.id === t.nationId);
+    const col = def ? def.color : '#8b93a3';
+    const op = def ? .48 : .18;
+    body += `<polygon points="${HEX_POINTS}" transform="translate(${t.x.toFixed(1)},${t.y.toFixed(1)})"
+      fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-opacity="${def ? .65 : .3}" stroke-width="1.2"/>`;
+    let deco = '';
+    if (t.terrain === 'mountain') {
+      deco = `<path d="M-7,5 L0,-7 L7,5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>`;
+    } else if (t.terrain === 'forest') {
+      deco = `<path d="M-7,4 L0,-6 L7,4 Z" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="1.4"/>`;
+    } else if (t.terrain === 'capital') {
+      deco = `<circle r="5" fill="#f1d18c" stroke="rgba(0,0,0,.5)" stroke-width="1"/>`;
+    } else if (t.terrain === 'royal') {
+      deco = `<path d="M-7,5 L-9,-6 L0,0 L9,-6 L7,5 Z" fill="none" stroke="rgba(240,210,150,.8)" stroke-width="1.4"/>`;
+    }
+    if (deco) body += `<g transform="translate(${t.x.toFixed(1)},${t.y.toFixed(1)})">${deco}</g>`;
+  }
+  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+}
+
+function ensureWorldModeEntry() {
+  const sw = document.querySelector('#startScreen .mode-switch');
+  if (!sw || sw.querySelector('[data-world-entry]')) return;
+  const link = document.createElement('a');
+  link.className = 'mode-btn';
+  link.href = '列国烽火·世界.html';
+  link.dataset.worldEntry = '';
+  link.innerHTML = '<span>世界模式</span><small>现实世界 · 实时制</small>';
+  sw.appendChild(link);
+}
+
+function renderStart() {
+  const cards = NATION_DEFS.map(d => {
+    const sel = d.id === ui.selectedNation;
+    const bonusLine = {
+      chixiao: '攻势 +15%', xianshuang: '守势 +10%', cangwu: '粮产 +20%',
+      jinzhang: '金产 +25%', zichuan: '兵源 +25%', bailu: '战损 -15%'
+    }[d.id];
+    return `
+      <button type="button" class="pick-card ${sel ? 'sel' : ''}" data-action="pick-nation" data-id="${d.id}" style="--c:${d.color}">
+        ${sel ? '<span class="sel-mark">✓</span>' : ''}
+        <div class="pc-row">
+          <span class="pc-glyph">${d.short}</span>
+          <div>
+            <div class="pick-name">${d.name}</div>
+            <div class="pick-trait">${d.trait} · ${bonusLine}</div>
+          </div>
+        </div>
+        <p class="pick-desc">${d.desc}</p>
+        <div class="pick-meta"><span>都城 <b>${d.capitalName}</b></span><span>城池 <b>6</b></span><span>兵力 <b>2,400</b></span></div>
+      </button>`;
+  }).join('');
+
+  const diffBtns = Object.entries(DIFFICULTY).map(([k, v]) =>
+    `<button data-action="pick-diff" data-level="${k}" class="${ui.difficulty === k ? 'on' : ''}">${v.name}</button>`
+  ).join('');
+  const startGoal = mapDef(ui.mapId).goal;
+
+  const mapCards = MAP_DEFS.map(m => `
+    <button type="button" class="map-card ${ui.mapId === m.id ? 'sel' : ''}" data-action="pick-map" data-id="${m.id}" title="${m.desc}">
+      <div class="map-thumb">${mapPreviewSvg(m.id)}</div>
+      <div class="map-text">
+        <div class="map-card-info">
+          <span class="map-name">${m.name}</span>
+          <span class="map-goal">${m.goal} 城</span>
+        </div>
+        <span class="map-tag">${m.tag}</span>
+      </div>
+    </button>`).join('');
+
+  const countBtns = Array.from({ length: 5 }, (_, i) => i + 2).map(n =>
+    `<button data-action="pick-count" data-count="${n}" class="${ui.playerCount === n ? 'on' : ''}">${n}</button>`
+  ).join('');
+
+  const mpRows = Array.from({ length: ui.playerCount }, (_, i) => {
+    const nid = ui.multiNations[i] || NATION_DEFS[i].id;
+    const d = NATION_DEFS.find(x => x.id === nid);
+    const options = NATION_DEFS.map(x =>
+      `<option value="${x.id}" ${x.id === nid ? 'selected' : ''}>${x.name} · ${x.trait}</option>`
+    ).join('');
+    return `
+      <div class="mp-row" style="--c:${d.color}">
+        <span class="mp-pnum">玩家 ${i + 1}</span>
+        <span class="mp-flag"></span>
+        <select class="mp-select" data-role="mp-nation" data-player="${i}" aria-label="玩家${i + 1}的国家">${options}</select>
+        <span class="mp-trait">${d.trait} · ${d.traitDesc}</span>
+      </div>`;
+  }).join('');
+
+  const multiBlock = `
+    <div class="mp-setup">
+      <div class="mp-setup-head">
+        <div>
+          <div class="mp-title">参战诸侯</div>
+          <div class="mp-sub">同屏热座 · 每位君主独立治国，${ui.playerCount < 6 ? '其余列国由 AI 执掌' : '六国皆由玩家执掌'}</div>
+        </div>
+        <div class="mp-count">
+          <span>人数</span>
+          <div class="seg">${countBtns}</div>
+        </div>
+      </div>
+      <div class="mp-rows">${mpRows}</div>
+      <div class="mp-note">轮到你时，屏幕会出现「玩家交接」提示。战斗、资源与外交关系均按玩家分别结算。</div>
+    </div>`;
+
+  $('#startScreen').innerHTML = `
+    <div class="start-inner">
+      <div class="start-head">
+        <div class="start-seal">烽</div>
+        <h1>列国烽火</h1>
+        <p class="start-sub">六国并立 · 山河待主</p>
+        <p class="start-desc">烽火连天，诸侯逐鹿。经营城邦、征募军旅、延揽名将、远交近攻——坐拥天下过半城池者，可为霸主。</p>
+      </div>
+      <div class="mode-switch">
+        <button class="mode-btn ${ui.setupMode === 'solo' ? 'on' : ''}" data-action="pick-mode" data-mode="solo">
+          <span>单人征战</span><small>执掌一国 · 对抗列国</small>
+        </button>
+        <button class="mode-btn ${ui.setupMode === 'multi' ? 'on' : ''}" data-action="pick-mode" data-mode="multi">
+          <span>多人同屏</span><small>2–6 人 · 轮流执政</small>
+        </button>
+        <a class="mode-btn" href="列国烽火·世界.html" data-world-entry>
+          <span>世界模式</span><small>现实世界 · 实时制</small>
+        </a>
+      </div>
+      <div class="section-title"><span>选 择 战 场</span></div>
+      <div class="map-grid">${mapCards}</div>
+      <div class="section-title"><span>${ui.setupMode === 'solo' ? '择 一 国 而 立' : '分 配 列 国'}</span></div>
+      ${ui.setupMode === 'solo' ? `<div class="nation-grid">${cards}</div>` : multiBlock}
+      <div class="start-row">
+        <div class="diff-block">
+          <span class="diff-label">难 度</span>
+          <div class="seg">${diffBtns}</div>
+          <span class="diff-desc">${DIFFICULTY[ui.difficulty].desc}</span>
+        </div>
+        <div class="start-go">
+          <button class="btn primary big" data-action="start">${ui.setupMode === 'solo' ? '开始征战' : '开始多人征战'}</button>
+          ${saveExists ? '<button class="btn ghost" data-action="continue">继续上局</button>' : ''}
+        </div>
+      </div>
+      <div class="start-foot">
+        <span>${ui.setupMode === 'solo'
+          ? `点击城池选择 · 每回合 4 行动点 · 占领 ${startGoal} 城即可称霸 · 进度自动保存`
+          : `同屏轮流 · 每人 4 行动点 · 率先占领 ${startGoal} 城或消灭全部对手者胜 · 进度自动保存`}</span>
+        <div class="start-foot-links">
+          <button data-action="achievements">功业簿</button>
+          <button data-action="help">玩法说明</button>
+        </div>
+      </div>
+    </div>`;
+
+  $('#startScreen').classList.remove('hidden');
+  $('#topbar').classList.add('hidden');
+  $('#game').classList.add('hidden');
+  $('#modalRoot').classList.remove('open');
+  $('#modalRoot').innerHTML = '';
+  const ho = $('#handoff');
+  if (ho) { ho.classList.add('hidden'); ho.classList.remove('show'); ho.innerHTML = ''; }
+  const ai = $('#aiOverlay');
+  if (ai) { ai.classList.add('hidden'); ai.innerHTML = ''; }
+  ensureWorldModeEntry();
+  ui.modalOpen = false;
+}
+
+function showGameScreen() {
+  $('#startScreen').classList.add('hidden');
+  $('#topbar').classList.remove('hidden');
+  $('#game').classList.remove('hidden');
+  const ai = $('#aiOverlay');
+  if (ai) { ai.classList.add('hidden'); ai.innerHTML = ''; }
+}
+/* ==================== 交 互 ==================== */
+function canAct() {
+  return !!state && state.phase === 'player' && !state.over;
+}
+function isBusyPhase() {
+  return !!state && (state.phase === 'resolving' || state.phase === 'handoff');
+}
+
+function saveNow() {
+  if (!state || state.over || !['player', 'handoff'].includes(state.phase)) return;
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ version: VERSION, state }));
+    saveExists = true;
+  } catch (e) { /* ignore */ }
+}
+
+function cancelMode() {
+  ui.mode = null;
+  ui.source = null;
+  render();
+  sfx('click');
+}
+
+function startNewGame() {
+  ui.endShown = false;
+  if (ui.setupMode === 'multi') ensureMultiNations();
+  const humanNations = ui.setupMode === 'multi'
+    ? ui.multiNations.slice(0, ui.playerCount)
+    : [ui.selectedNation];
+  createGame(humanNations[0], ui.difficulty, { humanNations, mapId: ui.mapId });
+  prefs.nation = ui.selectedNation;
+  prefs.difficulty = ui.difficulty;
+  prefs.setupMode = ui.setupMode;
+  prefs.playerCount = ui.playerCount;
+  prefs.multiNations = ui.multiNations;
+  prefs.mapId = ui.mapId;
+  savePrefs();
+  showGameScreen();
+  if (state.multiplayer) {
+    beginHumanTurn(0, { handoff: true, initial: true });
+  } else {
+    render();
+  }
+  sfx('turn');
+  if (!state.multiplayer) toast('山河入局，愿君早定霸业', 'good');
+}
+
+function onTileClick(id) {
+  const t = tile(id);
+  if (!t) return;
+  if (ui.mode === 'attack') {
+    const src = tile(ui.source);
+    const adjacent = src && neighbors(src).some(n => n.id === id);
+    if (adjacent && t.nationId !== state.playerId) {
+      openBattleModal(ui.source, id);
+    } else if (adjacent) {
+      toast('此处是我方城池，请选择敌方城池出征', 'error');
+    } else {
+      toast('只能出征相邻的城池', 'error');
+    }
+    return;
+  }
+  if (ui.mode === 'move') {
+    const src = tile(ui.source);
+    const adjacent = src && neighbors(src).some(n => n.id === id);
+    if (adjacent && t.nationId === state.playerId) {
+      openMoveModal(ui.source, id);
+    } else if (adjacent) {
+      toast('只能在我方城池之间调兵', 'error');
+    } else {
+      toast('只能调兵至相邻城池', 'error');
+    }
+    return;
+  }
+  ui.selected = id;
+  sfx('click');
+  render();
+}
+
+function enterAttackMode() {
+  if (!canAct()) return;
+  const t = playerTileSelected();
+  if (!t) { toast('请先选择一座我方城池', 'error'); return; }
+  if (state.ap < 1) { toast('行动点不足，结束回合后再战', 'error'); return; }
+  if (t.troops < 50) { toast('守军不足 50，无法出征', 'error'); return; }
+  if (!neighbors(t).some(n => n.nationId !== state.playerId)) {
+    toast('此城没有相邻的敌方城池', 'error');
+    return;
+  }
+  ui.mode = 'attack';
+  ui.source = t.id;
+  sfx('click');
+  render();
+}
+
+function enterMoveMode() {
+  if (!canAct()) return;
+  const t = playerTileSelected();
+  if (!t) { toast('请先选择一座我方城池', 'error'); return; }
+  if (t.troops < 1) { toast('此城没有可调动的守军', 'error'); return; }
+  if (!neighbors(t).some(n => n.nationId === state.playerId)) {
+    toast('此城没有相邻的我方城池', 'error');
+    return;
+  }
+  ui.mode = 'move';
+  ui.source = t.id;
+  sfx('click');
+  render();
+}
+
+/* ---- 招募 ---- */
+function openRecruit() {
+  if (!canAct()) return;
+  const t = playerTileSelected();
+  if (!t) { toast('请先选择一座我方城池', 'error'); return; }
+  if (state.ap < 1) { toast('行动点不足', 'error'); return; }
+  const p = player();
+  const max = Math.min(800, Math.floor(p.gold / RECRUIT_GOLD), Math.floor(p.manpower / RECRUIT_MANPOWER));
+  const maxRound = Math.floor(max / 50) * 50;
+  if (maxRound < 50) {
+    toast(p.gold < 100 ? '金币不足，至少需要 100 金' : '兵源不足，至少需要 50 兵源', 'error');
+    return;
+  }
+  const amount = Math.min(300, maxRound);
+  ui.pending = { type: 'recruit', tileId: t.id, max: maxRound };
+  openModal({
+    title: '征 募 新 兵',
+    subtitle: `${t.name} · 现有守军 ${fmt(t.troops)}`,
+    body: `
+      <div class="slider-wrap">
+        <div class="slider-top">
+          <label>征募人数</label>
+          <div><b id="recruitAmount">${amount}</b><span style="color:#7c8494;font-size:12px"> 人</span></div>
+        </div>
+        <input id="recruitRange" type="range" min="50" max="${maxRound}" step="50" value="${amount}">
+        <div class="slider-scale"><span>50</span><span>${maxRound}</span></div>
+      </div>
+      <div class="cost-line">
+        <span>耗费金币 <b id="recruitGold">${amount * RECRUIT_GOLD}</b></span>
+        <span>耗费兵源 <b id="recruitMp">${amount}</b></span>
+        <span>国库余额 <b id="recruitLeft">${fmt(p.gold)}</b></span>
+      </div>
+      <div class="hint-line">新兵将直接编入 <b>${esc(t.name)}</b> 的守军。每次最多征募 800 人，1 点行动点。</div>`,
+    footer: `<button class="btn ghost" data-action="close-modal">取消</button><button class="btn primary" id="confirmRecruit" data-action="confirm-recruit">征 募</button>`,
+    wide: false
+  });
+  updateRecruitPreview();
+}
+
+function updateRecruitPreview() {
+  const range = $('#recruitRange');
+  if (!range || !ui.pending || ui.pending.type !== 'recruit') return;
+  const v = +range.value;
+  const p = player();
+  const gold = v * RECRUIT_GOLD;
+  const left = p.gold - gold;
+  $('#recruitAmount').textContent = fmt(v);
+  $('#recruitGold').textContent = fmt(gold);
+  $('#recruitMp').textContent = fmt(v);
+  $('#recruitLeft').textContent = fmt(left);
+  const pct = (v - 50) / Math.max(1, ui.pending.max - 50) * 100;
+  range.style.setProperty('--fill', pct + '%');
+  const btn = $('#confirmRecruit');
+  if (btn) btn.disabled = v > p.manpower || gold > p.gold;
+}
+
+function confirmRecruit() {
+  if (!canAct() || !ui.pending || ui.pending.type !== 'recruit') return;
+  const range = $('#recruitRange');
+  if (!range) return;
+  const v = +range.value;
+  const p = player();
+  const t = tile(ui.pending.tileId);
+  if (!t || t.nationId !== p.id) { toast('城池已不在你手中', 'error'); closeModal(); return; }
+  if (state.ap < 1) { toast('行动点不足', 'error'); return; }
+  if (p.gold < v * RECRUIT_GOLD || p.manpower < v) { toast('资源不足', 'error'); return; }
+  p.gold -= v * RECRUIT_GOLD;
+  p.manpower -= v;
+  t.troops += v;
+  state.ap--;
+  log(`在 <b>${t.name}</b> 征募 ${fmt(v)} 新兵`, 'eco');
+  closeModal();
+  sfx('coin');
+  render();
+  scheduleSave();
+  toast(`新募 ${fmt(v)} 兵入 ${t.name}`, 'good');
+}
+
+/* ---- 建设 ---- */
+function buildAction(kind) {
+  if (!canAct()) return;
+  const t = playerTileSelected();
+  if (!t) { toast('请先选择一座我方城池', 'error'); return; }
+  if (state.ap < 1) { toast('行动点不足', 'error'); return; }
+  if (!['farm', 'market', 'fort'].includes(kind)) return;
+  if (t[kind] >= BUILD_MAX) { toast('该设施已满级', 'error'); return; }
+  const cost = BUILD_COST[kind];
+  const p = player();
+  if (p.gold < cost) { toast(`金币不足，需要 ${cost} 金`, 'error'); return; }
+  p.gold -= cost;
+  t[kind]++;
+  state.ap--;
+  const label = kind === 'farm' ? '农田' : kind === 'market' ? '市集' : '城防';
+  log(`在 <b>${t.name}</b> ${kind === 'farm' ? '屯田' : kind === 'market' ? '兴市' : '筑城'}，${label}升至 ${t[kind]} 级`, 'eco');
+  sfx('build');
+  render();
+  scheduleSave();
+  toast(`${t.name} ${label}升至 ${t[kind]} 级`, 'good');
+}
+
+/* ---- 出征 ---- */
+function openBattleModal(srcId, dstId) {
+  if (!canAct()) return;
+  const src = tile(srcId), dst = tile(dstId);
+  if (!src || !dst || src.nationId !== state.playerId) return;
+  if (state.ap < 1) { toast('行动点不足', 'error'); return; }
+  if (src.troops < 50) { toast('守军不足 50，无法出征', 'error'); return; }
+  const max = src.troops;
+  let amount = Math.min(max, Math.max(50, Math.floor(max * 0.85 / 10) * 10));
+  if (amount < 50) amount = 50;
+  ui.pending = { type: 'attack', srcId, dstId, max };
+  const dn = dst.nationId ? nationById(dst.nationId) : null;
+  const allyWarning = dn && !dn.isHuman && allyUntilOf(dn, player().id) >= state.turn
+    ? `<div class="report-note" style="color:#e3b184">⚠ ${dn.name} 与你有盟约。此刻出兵即为背盟，关系将骤降。</div>` : '';
+  const body = `
+    <div class="battle-sides">
+      <div class="bside">
+        <div class="flag" style="--c:${player().color}"></div>
+        <div class="bname">${src.name}</div>
+        <div class="btroop">${fmt(src.troops)}</div>
+        <div class="bsmall">${player().name} · 攻方</div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="bside">
+        <div class="flag" style="--c:${dn ? dn.color : '#8b93a3'}"></div>
+        <div class="bname">${dst.name}</div>
+        <div class="btroop">${fmt(dst.troops)}</div>
+        <div class="bsmall">${dn ? (dn.isHuman && state.multiplayer ? humanLabel(dn.id) + ' · ' : '') + dn.name : '中立'} · ${TERRAIN[dst.terrain].name} · 城防 ${dst.fort}</div>
+      </div>
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-top">
+        <label>投入兵力</label>
+        <div><b id="atkAmount">${fmt(amount)}</b><span style="color:#7c8494;font-size:12px"> / ${fmt(max)}</span></div>
+      </div>
+      <input id="troopRange" type="range" min="50" max="${max}" step="10" value="${amount}">
+      <div class="slider-scale"><span>50</span><span>${fmt(max)}</span></div>
+    </div>
+    <div class="cost-line">
+      <span>我军战力 <b id="atkEff">—</b></span>
+      <span>守军战力 <b>${fmt(defenseOf(dst))}</b></span>
+      <span>预估胜算 <b id="oddsVal">—</b></span>
+    </div>
+    <div class="hint-line" id="oddsHint">—</div>
+    ${allyWarning}
+    <div class="hint-line">守军享有地形与城防加成。即便胜算在握，也难免折损兵马。</div>`;
+  openModal({
+    title: '挥 师 出 征',
+    subtitle: `${src.name} → ${dst.name} · 消耗 1 行动点`,
+    body,
+    footer: `<button class="btn ghost" data-action="close-modal">再想想</button><button class="btn primary" id="confirmAttack" data-action="confirm-attack">挥师出征</button>`,
+    wide: true
+  });
+  updateBattlePreview();
+}
+
+function updateBattlePreview() {
+  const range = $('#troopRange');
+  if (!range || !ui.pending || ui.pending.type !== 'attack') return;
+  const src = tile(ui.pending.srcId), dst = tile(ui.pending.dstId);
+  if (!src || !dst) return;
+  const v = +range.value;
+  const p = winChance(src, dst, v);
+  const pct = Math.round(p * 100);
+  const an = player();
+  $('#atkAmount').textContent = fmt(v);
+  $('#atkEff').textContent = fmt(v * attackBonusOf(an));
+  $('#oddsVal').textContent = pct + '%';
+  let hint;
+  if (pct >= 80) hint = '胜算极大。守军难以抵挡，可放手一搏。';
+  else if (pct >= 60) hint = '胜算颇高。若无意外，当可破城。';
+  else if (pct >= 45) hint = '胜负难料。建议增兵，或先削弱守军。';
+  else if (pct >= 25) hint = '凶多吉少。贸然强攻，恐折损惨重。';
+  else hint = '以卵击石。此战几乎没有胜算。';
+  $('#oddsHint').textContent = hint;
+  const fill = (v - 50) / Math.max(1, ui.pending.max - 50) * 100;
+  range.style.setProperty('--fill', clamp(fill, 0, 100) + '%');
+}
+
+function confirmAttack() {
+  if (!canAct() || !ui.pending || ui.pending.type !== 'attack') return;
+  const { srcId, dstId } = ui.pending;
+  const range = $('#troopRange');
+  if (!range) return;
+  const v = +range.value;
+  if (state.ap < 1) { toast('行动点不足', 'error'); return; }
+  const src = tile(srcId);
+  if (!src || src.nationId !== state.playerId || v < 1) { toast('战局已变', 'error'); closeModal(); return; }
+  closeModal();
+  ui.mode = null;
+  ui.source = null;
+  ui.selected = dstId;
+  state.ap--;
+  const rep = resolveBattle(srcId, dstId, v);
+  sfx('war');
+  render();
+  scheduleSave();
+  showBattleReport(rep);
+}
+
+/* ---- 调兵 ---- */
+function openMoveModal(srcId, dstId) {
+  if (!canAct()) return;
+  const src = tile(srcId), dst = tile(dstId);
+  if (!src || !dst) return;
+  if (src.nationId !== state.playerId || dst.nationId !== state.playerId) return;
+  if (src.troops < 1) { toast('此城没有可调动的守军', 'error'); return; }
+  const max = src.troops;
+  ui.pending = { type: 'move', srcId, dstId, max };
+  openModal({
+    title: '调 兵 换 防',
+    subtitle: `${src.name} → ${dst.name} · 不消耗行动点`,
+    body: `
+      <div class="slider-wrap">
+        <div class="slider-top">
+          <label>调动兵力</label>
+          <div><b id="moveAmount">${fmt(max)}</b><span style="color:#7c8494;font-size:12px"> / ${fmt(max)}</span></div>
+        </div>
+        <input id="moveRange" type="range" min="1" max="${max}" step="10" value="${max}">
+        <div class="slider-scale"><span>1</span><span>${fmt(max)}</span></div>
+      </div>
+      <div class="cost-line">
+        <span>出发守军 <b>${fmt(src.troops)}</b></span>
+        <span>目标守军 <b>${fmt(dst.troops)}</b></span>
+        <span>目标城防 <b>${dst.fort} 级</b></span>
+      </div>
+      <div class="hint-line">调兵不消耗行动点，可在同一回合内多次转移守军。边境告急时，务必及时增援。</div>`,
+    footer: `<button class="btn ghost" data-action="close-modal">取消</button><button class="btn primary" data-action="confirm-move">开始调兵</button>`
+  });
+  updateMovePreview();
+}
+
+function updateMovePreview() {
+  const range = $('#moveRange');
+  if (!range || !ui.pending || ui.pending.type !== 'move') return;
+  const v = +range.value;
+  $('#moveAmount').textContent = fmt(v);
+  range.style.setProperty('--fill', ((v - 1) / Math.max(1, ui.pending.max - 1) * 100) + '%');
+}
+
+function confirmMove() {
+  if (!canAct() || !ui.pending || ui.pending.type !== 'move') return;
+  const range = $('#moveRange');
+  if (!range) return;
+  const v = +range.value;
+  const src = tile(ui.pending.srcId), dst = tile(ui.pending.dstId);
+  if (!src || !dst || src.nationId !== state.playerId || dst.nationId !== state.playerId) {
+    toast('战局已变', 'error');
+    closeModal();
+    return;
+  }
+  if (src.troops < v) { toast('守军不足', 'error'); return; }
+  src.troops -= v;
+  dst.troops += v;
+  log(`从 <b>${src.name}</b> 调 ${fmt(v)} 兵至 <b>${dst.name}</b>`, 'sys');
+  closeModal();
+  ui.mode = null;
+  ui.source = null;
+  ui.selected = dst.id;
+  sfx('click');
+  render();
+  scheduleSave();
+  toast(`${fmt(v)} 兵已抵达 ${dst.name}`);
+}
+
+/* ---- 外交 ---- */
+function giftNation(id) {
+  if (!canAct()) return;
+  const n = nationById(id);
+  const p = player();
+  if (!n || n.eliminated) return;
+  if (p.gold < GIFT_COST) { toast('金币不足', 'error'); return; }
+  p.gold -= GIFT_COST;
+  setRel(n, p.id, relOf(n, p.id) + 14);
+  log(`${state.multiplayer ? humanLabel(p.id) + ' ' : ''}遣使赴 <b>${n.name}</b> 赠礼，关系改善至 ${relOf(n, p.id)}`, 'dip');
+  sfx('coin');
+  render();
+  scheduleSave();
+  openDiplomacy();
+  toast(`与 ${n.name} 的关系 +14`, 'good');
+}
+
+function allyNation(id) {
+  if (!canAct()) return;
+  const n = nationById(id);
+  const p = player();
+  if (!n || n.eliminated) return;
+  if (allyUntilOf(n, p.id) >= state.turn) { toast('盟约仍在', 'error'); return; }
+  if (relOf(n, p.id) < 55) { toast('关系不足 55，无法结盟', 'error'); return; }
+  if (state.ap < 1) { toast('行动点不足', 'error'); return; }
+  if (p.gold < ALLY_COST) { toast('金币不足', 'error'); return; }
+  p.gold -= ALLY_COST;
+  state.ap--;
+  setAllyUntil(n, p.id, state.turn + ALLY_TURNS - 1);
+  setRel(n, p.id, Math.max(relOf(n, p.id), 70));
+  log(`${state.multiplayer ? humanLabel(p.id) + ' ' : ''}与 <b>${n.name}</b> 缔结盟约，${ALLY_TURNS} 回合内互不用兵`, 'dip');
+  sfx('event');
+  render();
+  scheduleSave();
+  openDiplomacy();
+  toast(`与 ${n.name} 结盟，盟约 ${ALLY_TURNS} 回合`, 'good');
+}
+
+/* ---- 事件分发 ---- */
+function handleAction(action, el) {
+  const ds = el.dataset;
+  switch (action) {
+    case 'tile': sfx('click'); onTileClick(ds.tile); break;
+    case 'pick-nation':
+      ui.selectedNation = ds.id;
+      prefs.nation = ds.id;
+      savePrefs();
+      sfx('click');
+      renderStart();
+      break;
+    case 'pick-diff':
+      ui.difficulty = ds.level;
+      prefs.difficulty = ds.level;
+      savePrefs();
+      sfx('click');
+      renderStart();
+      break;
+    case 'pick-map':
+      ui.mapId = mapDef(ds.id).id;
+      prefs.mapId = ui.mapId;
+      savePrefs();
+      sfx('click');
+      renderStart();
+      break;
+    case 'pick-mode':
+      ui.setupMode = ds.mode === 'multi' ? 'multi' : 'solo';
+      prefs.setupMode = ui.setupMode;
+      savePrefs();
+      sfx('click');
+      renderStart();
+      break;
+    case 'pick-count':
+      ui.playerCount = clamp(Number(ds.count) || 2, 2, MAX_PLAYERS);
+      ensureMultiNations();
+      prefs.playerCount = ui.playerCount;
+      savePrefs();
+      sfx('click');
+      renderStart();
+      break;
+    case 'start': startNewGame(); break;
+    case 'continue': {
+      if (loadSave()) {
+        showGameScreen();
+        render();
+        sfx('turn');
+        toast('旧卷重展，山河依旧', 'good');
+      } else {
+        saveExists = false;
+        renderStart();
+        toast('没有可用的存档', 'error');
+      }
+      break;
+    }
+    case 'help': showHelp(); break;
+    case 'open-world': window.location.href = '列国烽火·世界.html'; break;
+    case 'achievements': showAchievements(); break;
+    case 'menu':
+      if (isBusyPhase()) { toast('列国行动中，请稍候…'); break; }
+      showMenu();
+      break;
+    case 'generals': if (state && state.phase === 'player' && !state.over) openGenerals(); break;
+    case 'recruit-general': recruitGeneral(ds.id); break;
+    case 'event-choice': resolveChoice(Number(ds.index)); break;
+    case 'diplomacy':
+      if (state && state.phase === 'player' && !state.over) openDiplomacy();
+      break;
+    case 'toggle-sound':
+      prefs.sound = !prefs.sound;
+      savePrefs();
+      if (state) renderTopbar();
+      toast(prefs.sound ? '音效已开启' : '音效已关闭');
+      if (prefs.sound) sfx('click');
+      break;
+    case 'close-modal': if (ui.modalClosable) closeModal(); break;
+    case 'mask-close': if (ui.modalClosable) closeModal(); break;
+    case 'end-turn': endTurn(); break;
+    case 'recruit': openRecruit(); break;
+    case 'build': buildAction(ds.kind); break;
+    case 'attack': enterAttackMode(); break;
+    case 'move': enterMoveMode(); break;
+    case 'cancel-mode': cancelMode(); break;
+    case 'confirm-recruit': confirmRecruit(); break;
+    case 'confirm-attack': confirmAttack(); break;
+    case 'confirm-move': confirmMove(); break;
+    case 'gift': giftNation(ds.nation); break;
+    case 'ally': allyNation(ds.nation); break;
+    case 'battle-close':
+      closeModal();
+      render();
+      maybeShowEnd();
+      break;
+    case 'back-title':
+      if (isBusyPhase()) { toast('列国行动中，暂时无法离开'); break; }
+      saveNow();
+      closeModal();
+      state = null;
+      ui.endShown = false;
+      renderStart();
+      break;
+    case 'restart':
+      if (isBusyPhase()) { toast('列国行动中，暂时无法离开'); break; }
+      saveNow();
+      closeModal();
+      state = null;
+      ui.endShown = false;
+      renderStart();
+      break;
+  }
+}
+/* ==================== 列 国 AI ==================== */
+function aiNations() {
+  return state.nations.filter(n => !n.isHuman && !n.eliminated);
+}
+
+function aiRecruit(n) {
+  const own = state.tiles.filter(t => t.nationId === n.id);
+  if (!own.length) return false;
+  const frontier = own.filter(t => neighbors(t).some(x => x.nationId !== n.id));
+  const pool = frontier.length ? frontier : own;
+  const target = pool.slice().sort((a, b) => a.troops - b.troops)[0];
+  const max = Math.min(500, Math.floor(n.gold / RECRUIT_GOLD), Math.floor(n.manpower / RECRUIT_MANPOWER));
+  if (max < 120) return false;
+  const amount = Math.min(max, Math.max(120, Math.round(randi(240, 420) / 10) * 10));
+  n.gold -= amount * RECRUIT_GOLD;
+  n.manpower -= amount;
+  target.troops += amount;
+  return true;
+}
+
+function aiDevelop(n) {
+  const own = state.tiles.filter(t => t.nationId === n.id);
+  if (!own.length) return false;
+  const inc = incomeOf(n);
+  const up = upkeepOf(n);
+  let kind = (n.food + inc.food - up < 90) ? 'farm' : (Math.random() < 0.6 ? 'market' : 'farm');
+  let pool = own.filter(t => t[kind] < BUILD_MAX);
+  if (!pool.length) {
+    kind = 'fort';
+    pool = own.filter(t => t.fort < BUILD_MAX);
+  }
+  if (!pool.length) return false;
+  const cost = BUILD_COST[kind];
+  if (n.gold < cost) return false;
+  const frontier = pool.filter(t => neighbors(t).some(x => x.nationId !== n.id));
+  let target;
+  if (kind === 'fort' && frontier.length) {
+    target = frontier[randi(0, frontier.length - 1)];
+  } else {
+    const safe = pool.filter(t => !neighbors(t).some(x => x.nationId !== n.id));
+    const arr = safe.length ? safe : pool;
+    target = arr.slice().sort((a, b) => (a[kind] - b[kind]) || (b.pop - a.pop))[0];
+  }
+  n.gold -= cost;
+  target[kind]++;
+  return true;
+}
+
+function aiRecruitGeneral(n) {
+  if (state.turn < 3 || n.gold < 800) return false;
+  const avail = availableGenerals().filter(g => g.cost <= n.gold).sort((a, b) => a.cost - b.cost);
+  if (!avail.length) return false;
+  if (n.gold < 1100 && Math.random() < 0.55) return false;
+  const g = avail[0];
+  n.gold -= g.cost;
+  n.generals.push(g.id);
+  log(`${n.name} 延揽名将 <b>${g.name}</b>`, 'dip', n);
+  return true;
+}
+
+function aiAttack(n) {
+  const own = state.tiles.filter(t => t.nationId === n.id);
+  if (!own.length) return null;
+  let best = null;
+  for (const src of own) {
+    if (src.troops < 160) continue;
+    for (const dst of neighbors(src)) {
+      if (dst.nationId === n.id) continue;
+      const dn = dst.nationId ? nationById(dst.nationId) : null;
+      if (dn && dn.isHuman) {
+        if (allyUntilOf(n, dn.id) >= state.turn) continue;
+        {
+          const limit = state.difficulty === 'easy' ? 48 : (state.difficulty === 'hard' ? 62 : 55);
+          if (relOf(n, dn.id) >= limit) continue;
+        }
+      }
+      const def = defenseOf(dst);
+      const needBase = dst.nationId
+        ? (state.difficulty === 'easy' ? 1.45 : (state.difficulty === 'hard' ? 1.18 : 1.30))
+        : (state.difficulty === 'hard' ? 1.55 : 1.75);
+      let need = needBase;
+      if (dst.isCapital) need += 0.10;
+      if (dst.terrain === 'royal') need += 0.18;
+      const avail = src.troops * 0.84;
+      if (avail < def * need) continue;
+      let score = def / Math.max(1, src.troops);
+      if (dst.isCapital) score += 0.10;
+      if (dn && dn.isHuman) score += 0.08;
+      if (!best || score < best.score) best = { src, dst, score };
+    }
+  }
+  if (!best) return null;
+  let sent = Math.floor(best.src.troops * 0.84 / 10) * 10;
+  sent = clamp(sent, 50, best.src.troops);
+  return resolveBattle(best.src.id, best.dst.id, sent);
+}
+
+function aiTakeTurn(n) {
+  const reports = [];
+  if (!n || n.eliminated) return reports;
+  collect(n);
+  if (n.eliminated) return reports;
+  const diff = DIFFICULTY[state.difficulty];
+  let acts = diff.actions;
+
+  if (acts > 0 && aiRecruit(n)) acts--;
+  if (acts > 0 && aiRecruitGeneral(n)) acts--;
+  const maxAttacks = state.difficulty === 'hard' ? 2 : 1;
+  for (let i = 0; i < maxAttacks && acts > 0; i++) {
+    const rep = aiAttack(n);
+    if (!rep) break;
+    acts--;
+    if (rep.involvesHuman) reports.push(rep);
+    if (state.overInfo) return reports;
+  }
+  let guard = 0;
+  while (acts > 0 && guard++ < 4) {
+    if (!aiDevelop(n)) break;
+    acts--;
+  }
+  return reports;
+}
+
+/* ==================== 回 合 流 转 ==================== */
+const CHOICE_EVENTS = [
+  {
+    id: 'caravan', title: '商队求渡',
+    text: '一支西域商队携着香料与良马，请求借道你的国境。关吏来报，商队愿献上厚礼，只求平安通行。',
+    options: [
+      {
+        label: '课以重税', desc: '金币 +240，与随机列国关系 -6',
+        apply(p) {
+          p.gold += 240;
+          const ai = randomAI();
+          if (ai) setRel(ai, p.id, relOf(ai, p.id) - 6);
+        }
+      },
+      {
+        label: '放行互市', desc: '粮草 +150，与随机列国关系 +6',
+        apply(p) {
+          p.food += 150;
+          const ai = randomAI();
+          if (ai) setRel(ai, p.id, relOf(ai, p.id) + 6);
+        }
+      }
+    ]
+  },
+  {
+    id: 'refugees', title: '流民南迁',
+    text: '邻国战乱，数千流民涌至边境，老弱扶携，啼饥号寒。守将请示：是开城接纳，还是只取壮丁？',
+    options: [
+      {
+        label: '开城接纳', desc: '兵源 +280，随机城池人口 -2 万',
+        apply(p) {
+          p.manpower = Math.min(MANPOWER_CAP, p.manpower + 280);
+          const t = randomOwnedTile(p);
+          if (t) t.pop = Math.max(6, t.pop - 2);
+        }
+      },
+      {
+        label: '收取路引', desc: '金币 +120',
+        apply(p) { p.gold += 120; }
+      }
+    ]
+  },
+  {
+    id: 'border', title: '边关急报',
+    text: '斥候来报：邻国正在边境集结兵马，意图不明。边城守军不足，是调拨府库增援，还是就地征发民夫？',
+    options: [
+      {
+        label: '增兵驰援', desc: '耗 150 金，都城守军 +320', costGold: 150,
+        apply(p) {
+          p.gold -= 150;
+          const cap = state.tiles.find(t => t.nationId === p.id && t.isCapital) || state.tiles.find(t => t.nationId === p.id);
+          if (cap) cap.troops += 320;
+        }
+      },
+      {
+        label: '就地征发', desc: '兵源 +120，不耗金币',
+        apply(p) { p.manpower = Math.min(MANPOWER_CAP, p.manpower + 120); }
+      }
+    ]
+  },
+  {
+    id: 'granary', title: '粮仓告急',
+    text: '秋收未至，粮仓却已见底。地方官请求开仓赈济，以免流民生乱；幕僚则劝你闭仓节用，先保军粮。',
+    options: [
+      {
+        label: '开仓赈济', desc: '耗 200 粮，随机城池人口 +2 万，与随机列国关系 +8', costFood: 200,
+        apply(p) {
+          p.food -= 200;
+          const t = randomOwnedTile(p);
+          if (t) t.pop += 2;
+          const ai = randomAI();
+          if (ai) setRel(ai, p.id, relOf(ai, p.id) + 8);
+        }
+      },
+      {
+        label: '闭仓自守', desc: '金币 +100，与随机列国关系 -8',
+        apply(p) {
+          p.gold += 100;
+          const ai = randomAI();
+          if (ai) setRel(ai, p.id, relOf(ai, p.id) - 8);
+        }
+      }
+    ]
+  },
+  {
+    id: 'strategist', title: '名士献策',
+    text: '一位布衣名士叩关求见，献上破敌之策。他言谈不凡，却索要重金，才肯留下辅佐。',
+    options: [
+      {
+        label: '拜为上宾', desc: '耗 200 金，两回合内进攻战力 +20%', costGold: 200,
+        apply(p) {
+          p.gold -= 200;
+          p.buff = { atk: 0.20, turnsLeft: 2, name: '献策' };
+        }
+      },
+      {
+        label: '礼送出境', desc: '金币 +80（省下开销）',
+        apply(p) { p.gold += 80; }
+      }
+    ]
+  },
+  {
+    id: 'plague', title: '军中疫病',
+    text: '营中忽然疫病流行，士卒病倒者众。军医说，若倾尽粮草熬药，尚可保住大半兵力；否则只能听天由命。',
+    options: [
+      {
+        label: '倾力救治', desc: '耗 150 粮，不损兵力', costFood: 150,
+        apply(p) { p.food -= 150; }
+      },
+      {
+        label: '听天由命', desc: '各城守军 -6%',
+        apply(p) {
+          for (const t of state.tiles) if (t.nationId === p.id) t.troops = Math.max(20, Math.round(t.troops * 0.94));
+        }
+      }
+    ]
+  },
+  {
+    id: 'banquet', title: '邻国邀宴',
+    text: '邻国遣使送来请柬，邀你赴宴修好。使者言辞恭敬，却也在试探你的虚实。',
+    options: [
+      {
+        label: '遣使赴宴', desc: '耗 100 金，与随机列国关系 +12', costGold: 100,
+        apply(p) {
+          p.gold -= 100;
+          const ai = randomAI();
+          if (ai) setRel(ai, p.id, relOf(ai, p.id) + 12);
+        }
+      },
+      {
+        label: '婉言谢绝', desc: '金币 +180，与随机列国关系 -8',
+        apply(p) {
+          p.gold += 180;
+          const ai = randomAI();
+          if (ai) setRel(ai, p.id, relOf(ai, p.id) - 8);
+        }
+      }
+    ]
+  }
+];
+
+function randomAI() {
+  const arr = state.nations.filter(n => !n.isHuman && !n.eliminated);
+  return arr.length ? arr[randi(0, arr.length - 1)] : null;
+}
+function randomOwnedTile(p) {
+  const arr = state.tiles.filter(t => t.nationId === p.id && !t.impassable);
+  return arr.length ? arr[randi(0, arr.length - 1)] : null;
+}
+
+function openChoiceEvent() {
+  if (!state || state.overInfo) return;
+  const p = player();
+  const event = CHOICE_EVENTS[randi(0, CHOICE_EVENTS.length - 1)];
+  ui.pendingChoice = { event, humanId: p.id };
+  const options = event.options.map((o, i) => {
+    const afford = (!o.costGold || p.gold >= o.costGold) && (!o.costFood || p.food >= o.costFood);
+    return `<button class="event-option" data-action="event-choice" data-index="${i}" ${afford ? '' : 'disabled'}>
+      <b>${o.label}</b><span>${o.desc}${afford ? '' : ' · 资源不足'}</span>
+    </button>`;
+  }).join('');
+  openModal({
+    title: `急报 · ${event.title}`,
+    subtitle: `${state.multiplayer ? humanLabel(p.id) + ' · ' : ''}第 ${state.turn} 回合 · ${season()}日`,
+    body: `
+      <div class="event-card">
+        <div class="event-seal">急</div>
+        <p class="event-text">${event.text}</p>
+        <div class="event-options">${options}</div>
+      </div>`,
+    wide: true,
+    closable: false
+  });
+}
+
+function resolveChoice(index) {
+  if (!state || !ui.pendingChoice) return;
+  const { event } = ui.pendingChoice;
+  const opt = event.options[index];
+  if (!opt) return;
+  const p = player();
+  if ((opt.costGold && p.gold < opt.costGold) || (opt.costFood && p.food < opt.costFood)) {
+    toast('资源不足，无法选择', 'error');
+    return;
+  }
+  opt.apply(p);
+  log(`${state.multiplayer ? humanLabel(p.id) + ' · ' : ''}急报 · <b>${event.title}</b>：${opt.label}（${opt.desc}）`, 'event');
+  ui.pendingChoice = null;
+  closeModal();
+  sfx('event');
+  render();
+  scheduleSave();
+  checkAchievements();
+}
+
+function maybeTurnEvent() {
+  if (!state || state.overInfo) return;
+  if (Math.random() > 0.34) return;
+  if (Math.random() < 0.55) openChoiceEvent();
+  else randomEvent(true);
+}
+
+function randomEvent(force = false) {
+  if (!state || state.overInfo) return;
+  if (!force && Math.random() > 0.34) return;
+  const p = player();
+  const owned = state.tiles.filter(t => t.nationId === p.id);
+  if (!owned.length) return;
+  const enemies = state.nations.filter(n => !n.isHuman && !n.eliminated);
+  const events = [
+    {
+      w: 14, name: '风调雨顺', good: true,
+      apply() { p.food += 180; },
+      text: '境内普降甘霖，粮仓充实，粮草 +180'
+    },
+    {
+      w: 14, name: '商队东来', good: true,
+      apply() { p.gold += 220; },
+      text: '西域商队途经国境，互市兴旺，金币 +220'
+    },
+    {
+      w: 12, name: '流民归附', good: true,
+      apply() { p.manpower = Math.min(MANPOWER_CAP, p.manpower + 260); },
+      text: '四方流民闻风来投，兵源 +260'
+    },
+    {
+      w: 10, name: '将星降临', good: true,
+      apply() { p.buff = { atk: 0.20, turnsLeft: 2, name: '将星' }; },
+      text: '一员猛将投奔麾下，两回合内进攻战力 +20%'
+    },
+    {
+      w: 8, name: '良匠献图', good: true,
+      apply() { const t = owned[randi(0, owned.length - 1)]; if (t.fort < BUILD_MAX) t.fort++; },
+      text: '能工巧匠献上城防图，随机城池城防 +1'
+    },
+    {
+      w: 10, name: '边境摩擦', good: false,
+      apply() { if (enemies.length) { const n = enemies[randi(0, enemies.length - 1)]; setRel(n, p.id, relOf(n, p.id) - 12); } },
+      text: '边军与邻国发生冲突，与一国关系 -12'
+    },
+    {
+      w: 9, name: '蝗虫过境', good: false,
+      apply() { p.food = Math.max(0, p.food - 150); },
+      text: '蝗灾席卷田野，粮草 -150'
+    },
+    {
+      w: 8, name: '时疫流行', good: false,
+      apply() { const t = owned[randi(0, owned.length - 1)]; t.pop = Math.max(6, t.pop - 2); },
+      text: '疫病流行，一城人口 -2 万'
+    },
+    {
+      w: 8, name: '营中哗变', good: false,
+      apply() { const t = owned[randi(0, owned.length - 1)]; t.troops = Math.max(20, Math.round(t.troops * 0.92)); },
+      text: '军中克扣军饷，一城守军 -8%'
+    }
+  ];
+  const total = events.reduce((s, e) => s + e.w, 0);
+  let roll = Math.random() * total;
+  let ev = events[0];
+  for (const e of events) { roll -= e.w; if (roll <= 0) { ev = e; break; } }
+  ev.apply();
+  const who = state.multiplayer ? `${humanLabel(p.id)} · ` : '';
+  log(`${who}急报 · <b>${ev.name}</b>：${ev.text}`, 'event');
+  toast(`${who}急报 · ${ev.name}<br><span style="font-size:10.5px;color:#9d9480">${ev.text}</span>`, ev.good ? 'good' : 'error');
+  sfx('event');
+}
+
+function showAIOverlay(text) {
+  const el = $('#aiOverlay');
+  el.classList.remove('hidden');
+  el.innerHTML = `<span class="spinner"></span><span>${esc(text)}</span>`;
+}
+function hideAIOverlay() {
+  const el = $('#aiOverlay');
+  el.classList.add('hidden');
+  el.innerHTML = '';
+}
+
+async function endTurn() {
+  if (!canAct()) return;
+  const gameState = state;
+  ui.mode = null;
+  ui.source = null;
+  state.phase = 'resolving';
+  sfx('turn');
+  const current = player();
+  const inc = collect(current);
+  render();
+  if (inc) {
+    toast(`${state.multiplayer ? humanLabel(current.id) + ' · ' : ''}府库入账 · 金 +${fmt(inc.gold)} · 粮 ${inc.net >= 0 ? '+' : ''}${fmt(inc.net)} · 兵源 +${fmt(inc.manpower)}`,
+      inc.net >= 0 ? 'good' : 'error');
+  }
+  await sleep(680);
+  if (state !== gameState) { hideAIOverlay(); return; }
+
+  const nextHuman = nextAliveHumanIndex(state.activeIndex);
+  if (nextHuman !== -1) {
+    await beginHumanTurn(nextHuman, { handoff: true, event: true });
+    return;
+  }
+
+  const ais = aiNations();
+  for (const n of ais) {
+    if (state !== gameState) { hideAIOverlay(); return; }
+    if (state.overInfo) break;
+    if (n.eliminated) continue;
+    showAIOverlay(`${n.name} · 列国行动中`);
+    await sleep(220);
+    if (state !== gameState) { hideAIOverlay(); return; }
+    const reports = aiTakeTurn(n);
+    render();
+    for (const rep of reports) {
+      await showBattleReport(rep);
+      if (state !== gameState) { hideAIOverlay(); return; }
+      if (state.overInfo) break;
+    }
+    if (state.overInfo) break;
+    await sleep(140);
+    if (state !== gameState) { hideAIOverlay(); return; }
+  }
+  hideAIOverlay();
+  if (state !== gameState) return;
+
+  if (!state.overInfo) {
+    state.turn++;
+    state.phase = 'player';
+    for (const n of state.nations) {
+      if (n.isHuman || n.eliminated) continue;
+      for (const h of state.humanIds) {
+        const au = allyUntilOf(n, h);
+        if (au && state.turn > au) {
+          setAllyUntil(n, h, 0);
+          setRel(n, h, relOf(n, h) + 5);
+          log(`${state.multiplayer ? humanLabel(h) + ' ' : ''}与 <b>${n.name}</b> 的盟约到期`, 'dip');
+        }
+        setRel(n, h, relOf(n, h) + 1);
+      }
+    }
+    for (const h of humanNations()) {
+      if (h.buff) {
+        h.buff.turnsLeft--;
+        if (h.buff.turnsLeft <= 0) {
+          log(`${state.multiplayer ? humanLabel(h.id) + ' ' : ''}<b>${h.buff.name}</b>的余威散去`, 'event');
+          h.buff = null;
+        }
+      }
+    }
+    const alive = aliveHumanIndices();
+    if (!alive.length) {
+      evaluateEnd();
+    } else {
+      await beginHumanTurn(alive[0], { handoff: state.multiplayer, event: true, newRound: true });
+    }
+  } else {
+    state.phase = 'over';
+  }
+  render();
+  maybeShowEnd();
+}
+
+async function beginHumanTurn(index, opts = {}) {
+  if (!state || state.overInfo) return;
+  const gameState = state;
+  const id = state.humanIds[index];
+  const n = nationById(id);
+  if (!n || n.eliminated || countTiles(id) === 0) return;
+  const handoff = !!(opts.handoff && state.multiplayer && aliveHumanIndices().length > 1);
+  state.activeIndex = index;
+  state.playerId = id;
+  state.nations.forEach(x => { x.isPlayer = x.id === id; });
+  state.ap = AP_MAX;
+  ui.mode = null;
+  ui.source = null;
+  const cap = state.tiles.find(t => t.nationId === id && t.isCapital) || state.tiles.find(t => t.nationId === id);
+  if (cap) ui.selected = cap.id;
+
+  if (opts.newRound) {
+    if (state.multiplayer) log(`第 ${state.turn} 回合 · ${season()} · ${humanLabel(id)} · <b>${n.name}</b> 先手`, 'turn');
+    else log(`第 ${state.turn} 回合 · ${season()}`, 'turn');
+  } else if (handoff && !opts.initial) {
+    log(`<b>${humanLabel(id)} · ${n.name}</b> 接掌兵符`, 'turn');
+  }
+
+  if (handoff) {
+    state.phase = 'handoff';
+    saveNow();
+    render();
+    await showHandoff(n, index);
+    if (!state || state !== gameState || state.overInfo) return;
+  }
+  state.phase = 'player';
+  if (opts.event) maybeTurnEvent();
+  render();
+  scheduleSave();
+}
+
+async function showHandoff(nation, index) {
+  const el = $('#handoff');
+  if (!el) return;
+  el.style.setProperty('--c', nation.color);
+  el.innerHTML = `
+    <div class="ho-card">
+      <div class="ho-kicker">第 ${state.turn} 回合 · ${season()} · 兵力交接</div>
+      <div class="ho-glyph">${nation.short}</div>
+      <div class="ho-name">${nation.name}</div>
+      <div class="ho-trait">${nation.trait} · ${nation.traitDesc}</div>
+      <div class="ho-player">玩家 ${index + 1}</div>
+      <div class="ho-line">请开始你的回合</div>
+    </div>`;
+  el.classList.remove('hidden');
+  void el.offsetWidth;
+  el.classList.add('show');
+  await sleep(1650);
+  el.classList.remove('show');
+  await sleep(280);
+  el.classList.add('hidden');
+  el.innerHTML = '';
+}
+
+/* ==================== 初 始 化 ==================== */
+function bindEvents() {
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-action]');
+    if (!el) return;
+    const action = el.dataset.action;
+    if (!action) return;
+    if (action === 'mask-close' && e.target !== el) return;
+    if (el.disabled) return;
+    handleAction(action, el);
+  });
+
+  document.addEventListener('input', e => {
+    if (e.target.id === 'troopRange') updateBattlePreview();
+    else if (e.target.id === 'recruitRange') updateRecruitPreview();
+    else if (e.target.id === 'moveRange') updateMovePreview();
+  });
+
+  document.addEventListener('change', e => {
+    const sel = e.target.closest('select[data-role="mp-nation"]');
+    if (!sel) return;
+    assignMultiNation(Number(sel.dataset.player), sel.value);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (ui.modalOpen && ui.modalClosable) {
+      closeModal();
+    } else if (ui.mode) {
+      cancelMode();
+    }
+  });
+}
+
+function init() {
+  loadPrefs();
+  loadAchievements();
+  try { saveExists = !!localStorage.getItem(SAVE_KEY); } catch (e) { saveExists = false; }
+  bindEvents();
+  renderStart();
+  window.addEventListener('pageshow', ensureWorldModeEntry);
+
+  const params = new URLSearchParams(location.search);
+  if (params.has('from')) {
+    const ss = $('#startScreen');
+    if (ss) ss.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+  if (params.has('demo')) {
+    const nation = params.get('nation');
+    if (NATION_DEFS.some(d => d.id === nation)) ui.selectedNation = nation;
+    const diff = params.get('diff');
+    if (DIFFICULTY[diff]) ui.difficulty = diff;
+    const map = params.get('map');
+    if (MAP_DEFS.some(m => m.id === map)) ui.mapId = map;
+    const multi = params.get('multi');
+    if (multi) {
+      ui.setupMode = 'multi';
+      ui.playerCount = clamp(parseInt(multi, 10) || 2, 2, MAX_PLAYERS);
+      const list = (params.get('players') || '').split(',').filter(id => NATION_DEFS.some(d => d.id === id));
+      if (list.length) ui.multiNations = [...new Set([...list, ...ui.multiNations])].slice(0, MAX_PLAYERS);
+    } else {
+      ui.setupMode = 'solo';
+    }
+    startNewGame();
+  }
+}
+
+init();
+</script>
+</body>
+</html>
